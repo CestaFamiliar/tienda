@@ -3,326 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUOTA CRIOLLA — Comida Cubana</title>
+  <title>Admin - Carta Criolla</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #14110f;
-      --surface: #1d1815;
-      --surface-2: #28211c;
-      --text: #f7f3ee;
-      --muted: #b8aba0;
-      --cta: #e44b26;
-      --gold: #f0b45a;
-      --line: rgba(255,255,255,0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 75% 35%, #2d2016 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      min-height: 100vh;
-      padding-bottom: 64px;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(20, 17, 15, 0.85);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-dot {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--cta); display: grid; place-items: center;
-      font-weight: 800; color: #fff; font-size: 0.85rem;
-    }
-    .brand-title { font-weight: 800; letter-spacing: 1.5px; font-size: 1rem; }
-    .brand-sub { font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
-    .pay-pill {
-      font-size: 0.78rem; color: var(--gold);
-      background: var(--surface-2); border: 1px solid var(--line);
-      padding: 7px 14px; border-radius: 999px; font-weight: 600;
-    }
-    .cats {
-      display: flex; gap: 8px; overflow-x: auto;
-      padding: 14px 24px; scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      background: var(--surface); color: var(--muted);
-      border: 1px solid var(--line); padding: 8px 16px;
-      border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: .2s;
-    }
-    .cat-btn.active { background: var(--cta); color: #fff; border-color: var(--cta); }
-
-    /* Carrusel estilo RUOTA */
-    .stage-wrap { padding: 10px 24px 28px; }
-    .stage-track {
-      display: flex; gap: 22px; overflow-x: auto;
-      scroll-snap-type: x mandatory; padding-bottom: 12px;
-      scrollbar-width: none;
-    }
-    .stage-track::-webkit-scrollbar { display: none; }
-    .hero-card {
-      flex: 0 0 88%;
-      max-width: 780px;
-      scroll-snap-align: center;
-      background: linear-gradient(120deg, rgba(29,24,21,0.95) 45%, rgba(62,39,23,0.75) 100%);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-    @media (max-width: 680px) {
-      .hero-card { flex: 0 0 92%; grid-template-columns: 1fr; padding: 20px; }
-    }
-    .hero-index { font-size: 0.75rem; letter-spacing: 2px; color: var(--muted); margin-bottom: 8px; }
-    .hero-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      line-height: 1.05; margin-bottom: 10px;
-    }
-    .hero-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.45; margin-bottom: 14px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .tag {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; padding: 5px 10px; border-radius: 6px;
-      background: rgba(255,255,255,0.07); color: #e8dfd5;
-    }
-    .hero-bottom { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .price-box { font-weight: 700; color: var(--gold); font-size: 1.05rem; }
-    .price-cup { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .btn-cta {
-      background: var(--cta); color: #fff; border: none;
-      padding: 10px 18px; border-radius: 999px; font-weight: 700;
-      font-size: 0.85rem; cursor: pointer; transition: transform .2s, filter .2s;
-    }
-    .btn-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
-    .plate-wrap { display: flex; justify-content: center; align-items: center; }
-    .plate-img {
-      width: 220px; height: 220px; border-radius: 50%;
-      object-fit: cover; border: 4px solid rgba(240,180,90,0.25);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-      background: var(--surface-2);
-    }
-
-    /* Carta completa por categoría */
-    .cat-section { padding: 12px 24px 20px; }
-    .cat-heading {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.45rem; margin-bottom: 14px; color: var(--text);
-    }
-    .grid-menu {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
-    }
-    .item-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
-      cursor: pointer; transition: transform .2s, border-color .2s;
-    }
-    .item-card:hover { transform: translateY(-3px); border-color: rgba(240,180,90,0.4); }
-    .item-card img { width: 100%; height: 165px; object-fit: cover; background: var(--surface-2); }
-    .item-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-name { font-weight: 700; font-size: 1rem; }
-    .item-usd { color: var(--gold); font-weight: 700; white-space: nowrap; }
-    .item-cup { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
-    .item-desc { color: var(--muted); font-size: 0.84rem; line-height: 1.35; }
-
-    /* Modal */
-    .modal {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.78); z-index: 60;
-      align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal.open { display: flex; }
-    .modal-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 22px; max-width: 480px; width: 100%;
-      padding: 22px; position: relative; max-height: 90vh; overflow-y: auto;
-    }
-    .modal-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
-    .close-x {
-      position: absolute; top: 14px; right: 14px;
-      background: var(--surface-2); color: #fff; border: none;
-      width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 700;
-    }
-    .empty-msg { color: var(--muted); padding: 10px 0; font-size: 0.9rem; }
+    body { font-family: system-ui, sans-serif; background: #121212; color: #f4f4f4; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h1, h2 { color: #e09f3e; margin-bottom: 12px; }
+    .box { background: #1e1e1e; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #2e2e2e; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #3a3a3a; background: #282828; color: #fff; box-sizing: border-box; }
+    button { background: #e09f3e; color: #111; font-weight: 700; border: none; cursor: pointer; }
+    button.danger { background: #c92a2a; color: #fff; width: auto; padding: 6px 12px; margin: 0; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2d2d2d; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .status { font-size: 0.9rem; color: #f0b45a; min-height: 20px; margin-top: 6px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-dot">R</div>
-      <div>
-        <div class="brand-title">RUOTA CRIOLLA</div>
-        <div class="brand-sub">SABOR CUBANO</div>
-      </div>
+  <h1>Panel de Administración</h1>
+  <div class="status" id="statusMsg"></div>
+
+  <div class="box" id="loginBox">
+    <h2>Iniciar sesión</h2>
+    <input type="email" id="email" placeholder="Correo admin" autocomplete="email" />
+    <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" />
+    <button id="loginBtn" type="button">Entrar</button>
+  </div>
+
+  <div id="panel" style="display: none;">
+    <button id="logoutBtn" type="button" style="width: auto; background: #333; color: #fff; margin-bottom: 16px;">Cerrar sesión</button>
+
+    <div class="box">
+      <h2>1. Crear Categoría</h2>
+      <input type="text" id="catName" placeholder="Ej: Entrantes, Platos Fuertes, Postres" />
+      <input type="number" id="catOrder" placeholder="Orden (ej: 1)" value="1" />
+      <button id="addCatBtn" type="button">Guardar Categoría</button>
+      <div id="catList"></div>
     </div>
-    <div class="pay-pill">USD • CUP • Zelle • Bizum</div>
-  </header>
 
-  <nav class="cats" id="catsBar"></nav>
+    <div class="box">
+      <h2>2. Subir Producto</h2>
+      <select id="prodCat"></select>
+      <input type="text" id="prodName" placeholder="Nombre del plato (ej: Ropa Vieja)" />
+      <textarea id="prodDesc" placeholder="Descripción del plato"></textarea>
+      <div class="grid-2">
+        <input type="number" step="0.01" id="prodUsd" placeholder="Precio USD (ej: 12.50)" />
+        <input type="number" step="1" id="prodCup" placeholder="Precio CUP (ej: 3500)" />
+      </div>
+      <input type="text" id="prodPayments" value="USD, CUP, Zelle, Bizum" placeholder="Métodos de pago" />
+      <input type="text" id="prodAllergens" placeholder="Alérgenos (opcional)" />
+      <label><input type="checkbox" id="prodFeatured" style="width: auto;" /> Destacado en carrusel</label><br />
+      <label><input type="checkbox" id="prodAvailable" checked style="width: auto;" /> Disponible</label><br /><br />
+      <input type="file" id="prodImage" accept="image/*" />
+      <button id="addProdBtn" type="button">Publicar Plato</button>
+    </div>
 
-  <section class="stage-wrap">
-    <div class="stage-track" id="heroTrack"></div>
-  </section>
-
-  <main id="menuContainer"></main>
-
-  <div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-card">
-      <button class="close-x" onclick="closeModal()">✕</button>
-      <img id="mImg" src="" alt="" />
-      <h2 id="mName" style="font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:6px;"></h2>
-      <div id="mPrices" style="color:var(--gold); font-weight:700; margin-bottom:10px;"></div>
-      <p id="mDesc" style="color:var(--muted); font-size:0.92rem; line-height:1.45; margin-bottom:12px;"></p>
-      <div id="mExtra" class="tags"></div>
+    <div class="box">
+      <h2>Platos cargados</h2>
+      <div id="prodList"></div>
     </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://jpziuvvzseblargtrmng.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_cHwYxtVLYvhk89c1RtlBkQ_njknrHM-";
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let categories = [];
-    let products = [];
-    let selectedCat = "all";
+    const statusEl = document.getElementById("statusMsg");
+    const setStatus = (msg) => { statusEl.textContent = msg || ""; };
 
-    const fallbackImg = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+    async function login() {
+      setStatus("Iniciando sesión...");
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      if (!email || !password) return setStatus("Escribe tu correo y contraseña.");
 
-    function fmtUsd(v) { return v != null ? `$${Number(v).toFixed(2)} USD` : ""; }
-    function fmtCup(v) { return v != null ? `${Number(v).toLocaleString()} CUP` : ""; }
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return setStatus("Error al entrar: " + error.message);
 
-    function renderCats() {
-      const bar = document.getElementById("catsBar");
-      bar.innerHTML =
-        `<button class="cat-btn ${selectedCat==='all'?'active':''}" onclick="setCat('all')">Todos</button>` +
-        categories.map(c =>
-          `<button class="cat-btn ${selectedCat===c.id?'active':''}" onclick="setCat('${c.id}')">${c.name}</button>`
-        ).join("");
+      setStatus("");
+      await checkSession();
     }
 
-    function setCat(id) {
-      selectedCat = id;
-      renderCats();
-      renderAll();
+    async function logout() {
+      await db.auth.signOut();
+      document.getElementById("panel").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      setStatus("Sesión cerrada.");
     }
 
-    function renderHero() {
-      const track = document.getElementById("heroTrack");
-      const avail = products.filter(p => p.available);
-      const pool = avail.filter(p => p.featured).length ? avail.filter(p => p.featured) : avail;
+    async function checkSession() {
+      try {
+        const { data, error } = await db.auth.getSession();
+        if (error) {
+          setStatus("Error de sesión: " + error.message);
+          return;
+        }
+        if (data.session) {
+          document.getElementById("loginBox").style.display = "none";
+          document.getElementById("panel").style.display = "block";
+          await refreshAll();
+        } else {
+          document.getElementById("loginBox").style.display = "block";
+          document.getElementById("panel").style.display = "none";
+        }
+      } catch (err) {
+        setStatus("Error cargando Supabase: " + err.message);
+      }
+    }
 
-      if (!pool.length) {
-        track.innerHTML = `<p class="empty-msg">Agrega platos desde el panel admin para verlos en la carta.</p>`;
-        return;
+    async function addCategory() {
+      const name = document.getElementById("catName").value.trim();
+      const sort_order = Number(document.getElementById("catOrder").value || 0);
+      if (!name) return setStatus("Escribe un nombre de categoría.");
+
+      const { error } = await db.from("categories").insert({ name, sort_order });
+      if (error) return setStatus("Error categoría: " + error.message);
+
+      document.getElementById("catName").value = "";
+      setStatus("Categoría guardada.");
+      await refreshAll();
+    }
+
+    async function deleteCategory(id) {
+      const { error } = await db.from("categories").delete().eq("id", id);
+      if (error) return setStatus("Error al borrar categoría: " + error.message);
+      setStatus("Categoría borrada.");
+      await refreshAll();
+    }
+
+    async function addProduct() {
+      const category_id = document.getElementById("prodCat").value;
+      const name = document.getElementById("prodName").value.trim();
+      const description = document.getElementById("prodDesc").value.trim();
+      const usdVal = document.getElementById("prodUsd").value;
+      const cupVal = document.getElementById("prodCup").value;
+      const payment_methods = document.getElementById("prodPayments").value.trim();
+      const allergens = document.getElementById("prodAllergens").value.trim();
+      const featured = document.getElementById("prodFeatured").checked;
+      const available = document.getElementById("prodAvailable").checked;
+      const file = document.getElementById("prodImage").files[0];
+
+      if (!name || !category_id) return setStatus("Selecciona categoría y escribe el nombre del plato.");
+      setStatus("Guardando plato...");
+
+      let image_url = null;
+      if (file) {
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const filePath = `${Date.now()}.${ext}`;
+        const { error: upErr } = await db.storage.from("menu-images").upload(filePath, file);
+        if (upErr) return setStatus("Error subiendo imagen: " + upErr.message);
+
+        const { data: pub } = db.storage.from("menu-images").getPublicUrl(filePath);
+        image_url = pub.publicUrl;
       }
 
-      track.innerHTML = pool.map((p, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        const tot = String(pool.length).padStart(2, "0");
-        const tags = (p.payment_methods || "USD, CUP, Zelle, Bizum")
-          .split(",").map(t => `<span class="tag">${t.trim()}</span>`).join("");
+      const { error } = await db.from("products").insert({
+        category_id,
+        name,
+        description,
+        price_usd: usdVal ? Number(usdVal) : null,
+        price_cup: cupVal ? Number(cupVal) : null,
+        payment_methods,
+        allergens,
+        featured,
+        available,
+        image_url
+      });
 
-        return `
-          <article class="hero-card">
-            <div>
-              <div class="hero-index">${num} — ${tot}</div>
-              <h1 class="hero-title">${p.name}</h1>
-              <p class="hero-desc">${p.description || "Receta tradicional criolla preparada al momento."}</p>
-              <div class="tags">${tags}</div>
-              <div class="hero-bottom">
-                <div class="price-box">
-                  ${fmtUsd(p.price_usd)}
-                  <span class="price-cup">${fmtCup(p.price_cup)}</span>
-                </div>
-                <button class="btn-cta" onclick='openDish(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
-                  Ver detalle
-                </button>
-              </div>
-            </div>
-            <div class="plate-wrap">
-              <img class="plate-img" src="${p.image_url || fallbackImg}" alt="${p.name}" />
-            </div>
-          </article>`;
-      }).join("");
+      if (error) return setStatus("Error al guardar plato: " + error.message);
+
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodDesc").value = "";
+      document.getElementById("prodImage").value = "";
+      setStatus("Plato publicado correctamente.");
+      await refreshAll();
     }
 
-    function renderAll() {
-      renderHero();
-      const container = document.getElementById("menuContainer");
-      const cats = selectedCat === "all" ? categories : categories.filter(c => c.id === selectedCat);
-
-      container.innerHTML = cats.map(cat => {
-        const items = products.filter(p => p.available && p.category_id === cat.id);
-        if (!items.length) return "";
-        return `
-          <section class="cat-section">
-            <h2 class="cat-heading">${cat.name}</h2>
-            <div class="grid-menu">
-              ${items.map(p => `
-                <div class="item-card" onclick='openDish(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
-                  <img src="${p.image_url || fallbackImg}" alt="${p.name}" />
-                  <div class="item-body">
-                    <div class="item-top">
-                      <span class="item-name">${p.name}</span>
-                      <span class="item-usd">${fmtUsd(p.price_usd)}</span>
-                    </div>
-                    <div class="item-cup">${fmtCup(p.price_cup)}</div>
-                    <p class="item-desc">${p.description || ""}</p>
-                  </div>
-                </div>`).join("")}
-            </div>
-          </section>`;
-      }).join("");
+    async function deleteProduct(id) {
+      const { error } = await db.from("products").delete().eq("id", id);
+      if (error) return setStatus("Error al borrar plato: " + error.message);
+      setStatus("Plato borrado.");
+      await refreshAll();
     }
 
-    function openDish(p) {
-      document.getElementById("mImg").src = p.image_url || fallbackImg;
-      document.getElementById("mName").textContent = p.name;
-      document.getElementById("mPrices").textContent = `${fmtUsd(p.price_usd)}  •  ${fmtCup(p.price_cup)}`;
-      document.getElementById("mDesc").textContent = p.description || "";
-      document.getElementById("mExtra").innerHTML =
-        (p.payment_methods || "USD, CUP, Zelle, Bizum").split(",")
-          .map(t => `<span class="tag">${t.trim()}</span>`).join("") +
-        (p.allergens ? `<span class="tag">Alérgenos: ${p.allergens}</span>` : "");
-      document.getElementById("modal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("modal").classList.remove("open");
-    }
-
-    async function init() {
-      const [{ data: cats }, { data: prods }] = await Promise.all([
+    async function refreshAll() {
+      const [{ data: cats, error: cErr }, { data: prods, error: pErr }] = await Promise.all([
         db.from("categories").select("*").order("sort_order", { ascending: true }),
         db.from("products").select("*").order("created_at", { ascending: false })
       ]);
-      categories = cats || [];
-      products = prods || [];
-      renderCats();
-      renderAll();
+
+      if (cErr || pErr) {
+        setStatus("Error leyendo datos: " + (cErr?.message || pErr?.message));
+        return;
+      }
+
+      const catSelect = document.getElementById("prodCat");
+      catSelect.innerHTML = (cats || []).length
+        ? cats.map(c => `<option value="${c.id}">${c.name}</option>`).join("")
+        : `<option value="">Crea una categoría primero</option>`;
+
+      const catList = document.getElementById("catList");
+      catList.innerHTML = (cats || []).map(c => `
+        <div class="row">
+          <span>${c.name} (orden ${c.sort_order})</span>
+          <button class="danger" type="button" data-del-cat="${c.id}">Borrar</button>
+        </div>
+      `).join("");
+
+      const prodList = document.getElementById("prodList");
+      prodList.innerHTML = (prods || []).map(p => `
+        <div class="row">
+          <span><strong>${p.name}</strong> — $${p.price_usd ?? 0} USD / ${p.price_cup ?? 0} CUP</span>
+          <button class="danger" type="button" data-del-prod="${p.id}">Borrar</button>
+        </div>
+      `).join("");
+
+      catList.querySelectorAll("[data-del-cat]").forEach(btn => {
+        btn.addEventListener("click", () => deleteCategory(btn.dataset.delCat));
+      });
+      prodList.querySelectorAll("[data-del-prod]").forEach(btn => {
+        btn.addEventListener("click", () => deleteProduct(btn.dataset.delProd));
+      });
     }
 
-    init();
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("addCatBtn").addEventListener("click", addCategory);
+    document.getElementById("addProdBtn").addEventListener("click", addProduct);
+
+    checkSession();
   </script>
 </body>
 </html>
