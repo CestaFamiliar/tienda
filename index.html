@@ -16,407 +16,208 @@
             --shadow-dark: #c5d0e0;
             --shadow-light: #ffffff;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding: 1.2rem 1rem 6.5rem 1rem;
-        }
-
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-dark); min-height: 100vh; padding: 1.2rem 1rem 6.5rem 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
         .neu-box {
-            background: var(--bg-main);
-            border-radius: 24px;
+            background: var(--bg-main); border-radius: 24px;
             box-shadow: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
             border: 1px solid rgba(255, 255, 255, 0.6);
         }
-
         .neu-inset {
-            background: var(--bg-main);
-            border-radius: 16px;
+            background: var(--bg-main); border-radius: 16px;
             box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
-
         input, textarea, select {
-            width: 100%;
-            padding: 11px 15px;
-            background: var(--bg-main);
-            color: var(--text-dark);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: 100%; padding: 12px 16px; background: var(--bg-main); color: var(--text-dark);
+            border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.8);
             box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-            font-size: 0.9rem;
-            outline: none;
-            transition: all 0.25s ease;
+            font-size: 0.92rem; outline: none; transition: all 0.25s ease;
         }
-
+        input[type="checkbox"] { width: auto; box-shadow: none; }
         input:focus, textarea:focus, select:focus {
             border-color: var(--blue-primary);
             box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light), 0 0 10px rgba(0, 102, 255, 0.3);
         }
-
-        button {
-            cursor: pointer;
-            border: none;
-            font-weight: 700;
-            transition: all 0.2s ease;
-        }
-
+        button { cursor: pointer; border: none; font-weight: 700; transition: all 0.2s ease; }
         .btn-neu {
-            background: var(--bg-main);
-            color: var(--text-dark);
-            padding: 10px 16px;
-            border-radius: 14px;
+            background: var(--bg-main); color: var(--text-dark); padding: 10px 16px; border-radius: 14px;
             box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
             border: 1px solid rgba(255, 255, 255, 0.6);
         }
-
-        .btn-neu:active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-        }
-
+        .btn-neu:active { box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light); }
         .btn-blue {
             background: linear-gradient(135deg, var(--blue-cyan) 0%, var(--blue-primary) 100%);
-            color: #ffffff;
-            padding: 11px 18px;
-            border-radius: 16px;
+            color: #fff; padding: 12px 18px; border-radius: 16px;
             box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-            font-weight: 800;
-            display: inline-block;
-            text-align: center;
-            text-decoration: none;
+            font-weight: 800; display: inline-block; text-align: center; text-decoration: none;
         }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.15);
-            color: #dc2626;
-            padding: 9px 14px;
-            border-radius: 12px;
-        }
-
-        .section-panel {
-            padding: 22px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-muted);
-        }
-
-        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-
-        .app-header {
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .logo-ring {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--blue-primary);
-            background: #ffffff;
-        }
-
+        .btn-danger { background: rgba(239, 68, 68, 0.15); color: #dc2626; padding: 10px 14px; border-radius: 12px; }
+        .app-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .logo-ring { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue-primary); background: #fff; }
         .pill-open { background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 800; font-size: 0.7rem; padding: 4px 10px; border-radius: 99px; }
         .pill-closed { background: rgba(239, 68, 68, 0.15); color: #dc2626; font-weight: 800; font-size: 0.7rem; padding: 4px 10px; border-radius: 99px; }
-
-        .search-bar-grid {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .btn-cta-top {
-            flex: 1;
-            height: 44px;
-            padding: 0 18px;
-            font-size: 0.92rem;
-            border-radius: 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        #select-moneda {
-            height: 44px;
-            padding: 0 14px;
-            width: auto;
-            min-width: 115px;
-        }
-
+        .search-bar-grid { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .btn-cta-top { flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        #select-moneda { height: 44px; padding: 0 14px; width: auto; min-width: 115px; }
         .hero-card { border-radius: 28px; overflow: hidden; margin-bottom: 20px; }
         .img-banner { width: 100%; height: 220px; object-fit: cover; display: block; background: #dbe3ee; }
         .hero-info { padding: 20px 24px; }
-
         .tabs-container {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 10px 8px;
-            margin-bottom: 16px;
-            border-radius: 20px;
+            position: sticky; top: 8px; z-index: 50; background: var(--bg-main); border-radius: 20px;
+            display: flex; gap: 10px; overflow-x: auto; padding: 10px 8px; margin-bottom: 16px;
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
         }
-
         .tab-btn {
-            white-space: nowrap;
-            padding: 9px 16px;
-            border-radius: 99px;
-            background: var(--bg-main);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            white-space: nowrap; padding: 9px 18px; border-radius: 99px; background: var(--bg-main);
+            color: var(--text-muted); box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
         }
-
-        .tab-btn.active {
-            color: var(--blue-primary);
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        .tab-btn.active { color: var(--blue-primary); box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light); }
+        .category-block { margin-bottom: 26px; scroll-margin-top: 76px; }
+        .category-heading { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; padding-left: 4px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+        .product-card { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .product-card.is-agotado .img-card { filter: grayscale(65%); opacity: 0.72; }
+        .badge-agotado {
+            position: absolute; top: 22px; right: 22px; background: #dc2626; color: #fff;
+            font-size: 0.72rem; font-weight: 800; padding: 5px 11px; border-radius: 99px; z-index: 2;
         }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .product-card {
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .img-card {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 18px;
-            margin-bottom: 10px;
-            background: #dbe3ee;
-        }
-
-        .prod-title { font-weight: 700; font-size: 0.96rem; }
-        .prod-desc { font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 8px 0; }
-        .prod-price { font-weight: 800; font-size: 1.02rem; color: var(--blue-primary); margin-bottom: 10px; }
-
-        .qty-controls {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr 1fr;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .qty-box { text-align: center; font-weight: 800; color: var(--blue-primary); padding: 7px 0; border-radius: 12px; }
-
+        .img-card { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; margin-bottom: 10px; background: #dbe3ee; }
+        .prod-title { font-weight: 700; font-size: 0.98rem; }
+        .prod-desc { font-size: 0.8rem; color: var(--text-muted); margin: 4px 0 10px 0; }
+        .prod-price { font-weight: 800; font-size: 1.05rem; color: var(--blue-primary); margin-bottom: 10px; }
+        .qty-controls { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; align-items: center; }
+        .qty-box { text-align: center; font-weight: 800; color: var(--blue-primary); padding: 8px 0; border-radius: 12px; }
         .floating-total-bar {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 600px;
-            padding: 12px 20px;
-            border-radius: 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 999;
+            position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 32px); max-width: 600px; padding: 12px 20px; border-radius: 22px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 999;
         }
-
         .store-footer { margin-top: 32px; padding: 24px 20px; }
         .footer-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
-        .footer-col-left, .footer-col-right { flex: 1 1 280px; }
-        .footer-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+        .footer-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
         .payment-badges { display: flex; flex-wrap: wrap; gap: 10px; }
         .pay-badge { height: 40px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.9rem; }
         .pay-zelle { background: #6d1ed4; color: #fff; }
         .pay-bizum { background: #fff; color: #05c3dd; }
         .pay-cash { background: #00d64f; color: #fff; }
-        .footer-divider { border: 0; border-top: 1px solid var(--shadow-dark); margin: 20px 0 14px 0; }
-        .footer-legal { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
-
-        .empty-state { text-align: center; padding: 56px 24px; max-width: 520px; margin: 50px auto; }
-        .admin-login-box { max-width: 460px; margin: 36px auto; padding: 28px; }
-        .item-row { padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .section-panel { padding: 22px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .admin-login-box { max-width: 460px; margin: 40px auto; padding: 28px; }
         .hidden { display: none !important; }
-
         .toast-msg {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 16px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: var(--blue-primary);
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
+            position: fixed; top: 20px; right: 20px; padding: 12px 20px; border-radius: 16px;
+            font-weight: 700; font-size: 0.88rem; color: var(--blue-primary); z-index: 9999;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
         }
         .toast-msg.show { opacity: 1; }
-
-        @media (max-width: 640px) {
+        .list-item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; margin-bottom: 10px; gap: 10px; }
+        @media (max-width: 600px) {
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
         }
     </style>
 </head>
 <body>
-
 <div id="toast" class="neu-box toast-msg"></div>
 
 <div class="container">
-    <!-- ==================== ESTADO INICIAL SIN TIENDA CREADA ==================== -->
-    <div id="vista-vacia" class="neu-box empty-state">
-        <div style="font-size: 3rem; margin-bottom: 12px;">🏪</div>
-        <h2 style="font-weight: 800; margin-bottom: 8px;">No hay tienda creada todavía</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 18px;">
-            El panel está limpio y sin datos precargados. Abre el panel de administración para crear tu tienda y configurar tus parámetros.
-        </p>
-        <button class="btn-blue" onclick="abrirAdmin()">⚙️ Ir a Crear Tienda</button>
-    </div>
-
-    <!-- ==================== VISTA TIENDA (CLIENTE) ==================== -->
-    <div id="vista-tienda" class="hidden">
+    <!-- ==================== TIENDA CLIENTE ==================== -->
+    <div id="vista-tienda">
         <div class="neu-box app-header">
-            <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="display:flex; align-items:center; gap:14px;">
                 <img id="hdr-logo" src="" class="logo-ring" alt="Logo">
                 <div>
                     <div>
                         <span id="hdr-estado" class="pill-open">ABIERTO</span>
-                        <span id="hdr-horario" style="color: var(--text-muted); font-size: 0.75rem; font-weight: 700; margin-left: 6px;"></span>
+                        <span id="hdr-horario" style="color:var(--text-muted); font-size:0.75rem; font-weight:700; margin-left:6px;"></span>
                     </div>
-                    <div id="hdr-nombre" style="font-weight: 800; font-size: 1.15rem; margin-top: 4px;"></div>
-                    <div id="hdr-eslogan" style="color: var(--text-muted); font-size: 0.78rem;"></div>
+                    <div id="hdr-nombre" style="font-weight:800; font-size:1.15rem; margin-top:4px;"></div>
                 </div>
             </div>
-            <button class="btn-neu" onclick="abrirAdmin()" style="font-size:0.8rem;">⚙️ Admin</button>
         </div>
 
         <div class="search-bar-grid">
-            <button type="button" class="btn-blue btn-cta-top" onclick="irACatalogo()">🛒 Compra en línea</button>
+            <button type="button" class="btn-blue btn-cta-top" onclick="irAProductos()">🛒 Compra en línea</button>
             <select id="select-moneda" onchange="cambiarMoneda()"></select>
         </div>
 
-        <div id="anuncio-tienda" class="neu-inset hidden" style="padding:12px 16px; margin-bottom:16px; font-size:0.85rem; font-weight:700; text-align:center;"></div>
-
-        <!-- Checkout -->
         <div id="panel-checkout" class="neu-box section-panel hidden">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
                 <button class="btn-neu" onclick="cerrarCheckout()">← Volver</button>
                 <h3>📋 Finalizar Pedido</h3>
             </div>
-
-            <div class="grid-2 form-group">
-                <div>
-                    <label>Modalidad de entrega</label>
-                    <select id="chk-modalidad" onchange="actualizarTotalesCheckout()">
-                        <option value="domicilio">Envío a domicilio</option>
-                        <option value="recogida">Recogida en tienda</option>
-                    </select>
-                </div>
-                <div>
-                    <label>Zona / Municipio *</label>
-                    <select id="chk-zona" onchange="actualizarTotalesCheckout()"></select>
-                </div>
+            <div class="form-group">
+                <label>Zona / Municipio de entrega *</label>
+                <select id="chk-municipio" onchange="actualizarTotalesCheckout()"></select>
             </div>
-
-            <div class="grid-2 form-group">
-                <div>
-                    <label>Cupón de descuento (opcional)</label>
-                    <input type="text" id="chk-cupon" placeholder="Ej: BIENVENIDO10" oninput="actualizarTotalesCheckout()">
-                </div>
-                <div>
-                    <label>Crédito promocional disponible</label>
-                    <input type="text" id="chk-credito-info" readonly>
-                </div>
-            </div>
-
-            <div class="neu-inset" style="padding: 14px 16px; margin-bottom: 16px;">
+            <div class="neu-inset" style="padding:14px 16px; margin-bottom:16px;">
                 <div id="chk-subtotal" style="font-size:0.85rem; color:var(--text-muted); font-weight:700;"></div>
                 <div id="chk-envio" style="font-size:0.85rem; color:#059669; font-weight:700;"></div>
-                <div id="chk-descuento" style="font-size:0.85rem; color:#0066ff; font-weight:700;"></div>
                 <div id="chk-total" style="font-size:1.25rem; font-weight:800; color:var(--blue-primary); margin-top:6px;"></div>
             </div>
-
             <div class="grid-2 form-group">
-                <div><label>Nombre completo *</label><input type="text" id="cli-nombre" placeholder="Tu nombre"></div>
-                <div><label>Teléfono *</label><input type="text" id="cli-telefono" placeholder="Tu teléfono"></div>
+                <div><label>Nombre completo *</label><input type="text" id="cli-nombre" placeholder="Ej: Carlos Pérez"></div>
+                <div><label>Teléfono *</label><input type="text" id="cli-telefono" placeholder="Ej: +53 51234567"></div>
             </div>
-            <div class="form-group">
-                <label>Dirección / Referencia *</label>
-                <input type="text" id="cli-direccion" placeholder="Calle, número, entre calles, reparto">
+            <div class="grid-3 form-group">
+                <div><label>Calle *</label><input type="text" id="cli-calle"></div>
+                <div><label>Entre calles *</label><input type="text" id="cli-entre"></div>
+                <div><label>Número *</label><input type="text" id="cli-numero"></div>
             </div>
-            <div class="form-group">
-                <label>Nota adicional</label>
-                <input type="text" id="cli-nota" placeholder="Instrucciones de entrega...">
-            </div>
-
-            <button class="btn-blue" style="width:100%;" onclick="enviarPedidoWhatsApp()">📲 Enviar Pedido por WhatsApp</button>
+            <div class="form-group"><label>Nota adicional</label><input type="text" id="cli-nota" placeholder="Opcional..."></div>
+            <button class="btn-blue" style="width:100%;" onclick="enviarPedidoWhatsApp()">Enviar pedido por WhatsApp</button>
         </div>
 
         <div id="contenido-catalogo">
             <div class="neu-box hero-card">
                 <img id="img-banner" src="" class="img-banner" alt="Banner">
                 <div class="hero-info">
-                    <div id="hero-nombre" style="font-size:1.35rem; font-weight:800;"></div>
+                    <div id="hero-nombre" style="font-size:1.4rem; font-weight:800;"></div>
                     <div id="hero-desc" style="font-size:0.9rem; color:var(--text-muted); margin-top:6px;"></div>
-                    <div id="hero-contacto" style="font-size:0.82rem; color:var(--text-muted); margin-top:8px;"></div>
+                    <div id="hero-ubicacion" style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;"></div>
+                    <div id="hero-aviso" class="neu-inset hidden" style="padding:10px 14px; margin-top:12px; font-size:0.84rem; font-weight:700; color:var(--blue-primary);"></div>
                 </div>
             </div>
 
-            <div class="tabs-container" id="tabs-tienda"></div>
-            <div id="grid-catalogo"></div>
+            <div class="tabs-container" id="tabs-categorias"></div>
+            <div id="grid-productos"></div>
+
+            <div id="seccion-resenas" class="hidden">
+                <div class="neu-box section-panel">
+                    <h4 style="margin-bottom:12px;">✍️ Dejar reseña o sugerencia</h4>
+                    <div class="form-group"><input type="text" id="res-nombre" placeholder="Tu nombre *"></div>
+                    <div class="form-group">
+                        <select id="res-estrellas">
+                            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4)</option>
+                            <option value="3">⭐⭐⭐ (3)</option>
+                            <option value="2">⭐⭐ (2)</option>
+                            <option value="1">⭐ (1)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><textarea id="res-comentario" rows="2" placeholder="Tu opinión o sugerencia..."></textarea></div>
+                    <button class="btn-blue" style="width:100%;" onclick="publicarResena()">Publicar</button>
+                </div>
+                <div id="lista-resenas"></div>
+            </div>
         </div>
 
         <footer class="neu-box store-footer">
             <div class="footer-top-row">
-                <div class="footer-col-left">
+                <div>
                     <div class="footer-title">Métodos de pago</div>
-                    <div class="payment-badges">
-                        <div class="pay-badge pay-zelle">Ƶ Zelle</div>
-                        <div class="pay-badge pay-bizum">⇄ bizum</div>
-                        <div class="pay-badge pay-cash">$ Cash</div>
-                    </div>
+                    <div id="footer-pagos" class="payment-badges"></div>
                 </div>
-                <div class="footer-col-right">
+                <div>
                     <div class="footer-title">Contacto</div>
-                    <div id="footer-contacto" style="font-size:0.85rem; color:var(--text-muted);"></div>
+                    <div id="footer-contacto" style="font-size:0.86rem; color:var(--text-muted);"></div>
                 </div>
             </div>
-            <hr class="footer-divider">
-            <div class="footer-legal" id="footer-copy">© 2026 Tienda Online</div>
         </footer>
 
         <div id="floating-cart" class="neu-box floating-total-bar hidden">
@@ -431,869 +232,580 @@
         </div>
     </div>
 
-    <!-- ==================== PANEL DE ADMINISTRACIÓN (PARAMETROS DEL VIDEO) ==================== -->
+    <!-- ==================== PANEL DE ADMINISTRACIÓN ==================== -->
     <div id="vista-admin" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
             <button class="btn-neu" onclick="volverATienda()">← Volver a la Tienda</button>
             <h2>⚙️ Panel de Administración</h2>
         </div>
 
-        <!-- Crear / Iniciar Tienda (Sin tienda precreada) -->
         <div id="admin-auth" class="neu-box admin-login-box">
-            <h3 style="margin-bottom:6px;">Crear tu tienda</h3>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">
-                No hay ninguna tienda creada aún. Completa los datos básicos para iniciar tu panel.
-            </p>
-            <div class="form-group">
-                <label>Nombre de la tienda *</label>
-                <input type="text" id="init-nombre" placeholder="Ej: Mi Tienda">
-            </div>
-            <div class="form-group">
-                <label>PIN de administrador *</label>
-                <input type="password" id="init-pin" placeholder="Ej: 1234">
-            </div>
-            <div class="form-group">
-                <label>WhatsApp para pedidos *</label>
-                <input type="text" id="init-wa" placeholder="Ej: 5351234567">
-            </div>
-            <button class="btn-blue" style="width:100%;" onclick="crearTiendaInicial()">🚀 Crear Tienda</button>
+            <div class="form-group"><label>PIN de Administrador</label><input type="password" id="login-pin" placeholder="PIN (por defecto 1234)"></div>
+            <button class="btn-blue" style="width:100%;" onclick="iniciarSesionAdmin()">Entrar</button>
         </div>
 
-        <!-- Dashboard con todos los módulos del video -->
         <div id="admin-dashboard" class="hidden">
-            <div class="neu-box section-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div>
-                    <h3 id="adm-titulo-tienda">Tienda</h3>
-                    <span id="adm-subtitulo-tienda" style="font-size:0.8rem; color:var(--text-muted);"></span>
-                </div>
-                <button class="btn-danger" onclick="resetearTiendaCompleta()">🗑️ Borrar Tienda</button>
+            <div class="tabs-container" style="position:static; box-shadow:none;">
+                <button class="tab-btn active" onclick="switchAdminTab('general', this)">🏪 General</button>
+                <button class="tab-btn" onclick="switchAdminTab('monedas', this)">💱 Monedas</button>
+                <button class="tab-btn" onclick="switchAdminTab('catalogo', this)">📦 Catálogo</button>
+                <button class="tab-btn" onclick="switchAdminTab('envios', this)">🛵 Envíos</button>
+                <button class="tab-btn" onclick="switchAdminTab('extra', this)">💬 Mensajes y Pagos</button>
             </div>
 
-            <!-- Navegación de secciones igual al video -->
-            <div class="tabs-container neu-box">
-                <button class="tab-btn active" onclick="switchSec('resumen', this)">📊 Resumen</button>
-                <button class="tab-btn" onclick="switchSec('negocio', this)">🏢 Info del negocio</button>
-                <button class="tab-btn" onclick="switchSec('monedas', this)">💱 Monedas</button>
-                <button class="tab-btn" onclick="switchSec('categorias', this)">📂 Categorías</button>
-                <button class="tab-btn" onclick="switchSec('productos', this)">📦 Productos</button>
-                <button class="tab-btn" onclick="switchSec('combos', this)">🎁 Combos</button>
-                <button class="tab-btn" onclick="switchSec('pedidos', this)">🧾 Pedidos</button>
-                <button class="tab-btn" onclick="switchSec('envios', this)">🛵 Envíos y domicilio</button>
-                <button class="tab-btn" onclick="switchSec('mensajes', this)">📢 Mensajes y control</button>
-                <button class="tab-btn" onclick="switchSec('vendedores', this)">🧑‍💼 Vendedores</button>
-                <button class="tab-btn" onclick="switchSec('cupones', this)">🎟️ Cupones</button>
-                <button class="tab-btn" onclick="switchSec('fidelidad', this)">⭐ Fidelidad</button>
-            </div>
-
-            <!-- 1. RESUMEN -->
-            <div id="sec-resumen" class="neu-box section-panel">
-                <h4 style="margin-bottom:14px;">Resumen general</h4>
-                <div class="grid-3" id="resumen-metricas"></div>
-            </div>
-
-            <!-- 2. INFO DEL NEGOCIO -->
-            <div id="sec-negocio" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Información del negocio</h4>
+            <!-- 1. General -->
+            <div id="adm-general" class="neu-box section-panel">
                 <div class="grid-2 form-group">
-                    <div><label>Nombre del negocio</label><input type="text" id="neg-nombre"></div>
-                    <div><label>Eslogan</label><input type="text" id="neg-eslogan"></div>
+                    <div><label>Nombre de la tienda</label><input type="text" id="cfg-nombre"></div>
+                    <div><label>PIN</label><input type="text" id="cfg-pin"></div>
                 </div>
-                <div class="form-group">
-                    <label>Descripción</label>
-                    <textarea id="neg-desc" rows="2"></textarea>
+                <div class="form-group"><label>Descripción</label><textarea id="cfg-desc" rows="2"></textarea></div>
+                <div class="grid-3 form-group">
+                    <div><label>Estado</label><select id="cfg-estado"><option value="ABIERTO">ABIERTO</option><option value="CERRADO">CERRADO</option></select></div>
+                    <div><label>Horario</label><input type="text" id="cfg-horario"></div>
+                    <div><label>WhatsApp</label><input type="text" id="cfg-wa"></div>
                 </div>
                 <div class="grid-2 form-group">
-                    <div><label>URL Logo</label><input type="text" id="neg-logo" placeholder="https://..."></div>
-                    <div><label>URL Banner</label><input type="text" id="neg-banner" placeholder="https://..."></div>
+                    <div><label>URL Logo</label><input type="text" id="cfg-logo"></div>
+                    <div><label>URL Banner</label><input type="text" id="cfg-banner"></div>
                 </div>
-                <div class="grid-3 form-group">
-                    <div><label>Teléfono</label><input type="text" id="neg-tel"></div>
-                    <div><label>WhatsApp</label><input type="text" id="neg-wa"></div>
-                    <div><label>Correo electrónico</label><input type="email" id="neg-email"></div>
-                </div>
-                <div class="grid-3 form-group">
-                    <div><label>Dirección / Ubicación</label><input type="text" id="neg-dir"></div>
-                    <div><label>Horario de atención</label><input type="text" id="neg-horario" placeholder="Ej: Lun-Sáb 8:00 - 20:00"></div>
-                    <div><label>PIN de seguridad</label><input type="password" id="neg-pin"></div>
-                </div>
-                <button class="btn-blue" onclick="guardarNegocio()">Guardar Info del Negocio</button>
+                <div class="form-group"><label>Ubicación</label><input type="text" id="cfg-ubicacion"></div>
+                <button class="btn-blue" onclick="guardarConfig()">Guardar General</button>
             </div>
 
-            <!-- 3. MONEDAS -->
-            <div id="sec-monedas" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Monedas y tasas de cambio</h4>
+            <!-- 2. Monedas y Tasas -->
+            <div id="adm-monedas" class="neu-box section-panel hidden">
+                <h4 style="margin-bottom:12px;">Monedas y tasas (Base: 1 USD)</h4>
+                <div id="lista-monedas-adm"></div>
+                <button class="btn-blue" style="margin-top:12px;" onclick="guardarMonedas()">Guardar Monedas</button>
+            </div>
+
+            <!-- 3. Categorías y Productos -->
+            <div id="adm-catalogo" class="neu-box section-panel hidden">
                 <div class="grid-2 form-group">
                     <div>
-                        <label>Moneda predeterminada</label>
-                        <select id="mon-predeterminada">
-                            <option value="USD">USD ($)</option>
-                            <option value="EUR">EUR (€)</option>
-                            <option value="MLC">MLC</option>
-                            <option value="CUP">CUP</option>
-                        </select>
+                        <label>Nueva categoría</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="nueva-cat" placeholder="Ej: Combos">
+                            <button class="btn-neu" onclick="agregarCategoria()">+</button>
+                        </div>
                     </div>
-                    <div><label>Nueva moneda (código, ej: MXN)</label><input type="text" id="mon-nueva-cod" placeholder="Ej: MXN"></div>
-                </div>
-                <div class="grid-3 form-group">
-                    <div><label><input type="checkbox" id="mon-act-usd" style="width:auto;"> Activa USD (tasa vs USD)</label><input type="number" step="0.01" id="mon-tasa-usd"></div>
-                    <div><label><input type="checkbox" id="mon-act-eur" style="width:auto;"> Activa EUR (tasa vs USD)</label><input type="number" step="0.01" id="mon-tasa-eur"></div>
-                    <div><label><input type="checkbox" id="mon-act-mlc" style="width:auto;"> Activa MLC (tasa vs USD)</label><input type="number" step="0.01" id="mon-tasa-mlc"></div>
-                </div>
-                <div class="grid-2 form-group">
-                    <div><label><input type="checkbox" id="mon-act-cup" style="width:auto;"> Activa CUP (tasa vs USD)</label><input type="number" step="0.01" id="mon-tasa-cup"></div>
-                    <div><label>Tasa personalizada (opcional)</label><input type="number" step="0.01" id="mon-nueva-tasa" placeholder="Ej: 18.5"></div>
-                </div>
-                <button class="btn-blue" onclick="guardarMonedas()">Guardar Monedas y Tasas</button>
-            </div>
-
-            <!-- 4. CATEGORÍAS -->
-            <div id="sec-categorias" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Categorías</h4>
-                <div class="grid-2 form-group">
-                    <div><label>Nombre de categoría</label><input type="text" id="cat-nombre" placeholder="Ej: Bebidas"></div>
-                    <div style="display:flex; align-items:flex-end;">
-                        <button class="btn-blue" style="width:100%;" onclick="agregarCategoria()">+ Agregar Categoría</button>
+                    <div>
+                        <label>Categoría del producto</label>
+                        <select id="prod-cat"></select>
                     </div>
                 </div>
-                <div id="lista-categorias"></div>
-            </div>
-
-            <!-- 5. PRODUCTOS -->
-            <div id="sec-productos" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Productos</h4>
                 <div class="grid-3 form-group">
-                    <div><label>Nombre *</label><input type="text" id="prod-nombre" placeholder="Nombre del producto"></div>
-                    <div><label>Precio (USD base) *</label><input type="number" step="0.01" id="prod-precio" placeholder="0.00"></div>
-                    <div><label>Categoría</label><select id="prod-cat"></select></div>
+                    <div><label>Nombre producto</label><input type="text" id="prod-nombre"></div>
+                    <div><label>Precio (USD)</label><input type="number" step="0.01" id="prod-precio"></div>
+                    <div><label>URL Imagen</label><input type="text" id="prod-img"></div>
                 </div>
-                <div class="grid-2 form-group">
-                    <div><label>URL Imagen</label><input type="text" id="prod-img" placeholder="https://..."></div>
-                    <div><label>Descripción</label><input type="text" id="prod-desc" placeholder="Breve descripción"></div>
-                </div>
-                <button class="btn-blue" style="margin-bottom:16px;" onclick="agregarProducto()">+ Agregar Producto</button>
+                <div class="form-group"><input type="text" id="prod-desc" placeholder="Descripción corta..."></div>
+                <button class="btn-blue" style="margin-bottom:18px;" onclick="agregarProducto()">Agregar Producto</button>
                 <div id="lista-productos-adm"></div>
             </div>
 
-            <!-- 6. COMBOS -->
-            <div id="sec-combos" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Combos</h4>
-                <div class="grid-3 form-group">
-                    <div><label>Nombre del combo *</label><input type="text" id="combo-nombre" placeholder="Ej: Combo Familiar"></div>
-                    <div><label>Precio combo (USD) *</label><input type="number" step="0.01" id="combo-precio" placeholder="0.00"></div>
-                    <div><label>Incluye / Detalle</label><input type="text" id="combo-detalle" placeholder="Ej: Arroz + Frijoles + Aceite"></div>
-                </div>
-                <button class="btn-blue" style="margin-bottom:16px;" onclick="agregarCombo()">+ Agregar Combo</button>
-                <div id="lista-combos"></div>
-            </div>
-
-            <!-- 7. PEDIDOS -->
-            <div id="sec-pedidos" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Pedidos</h4>
-                <div id="lista-pedidos"></div>
-            </div>
-
-            <!-- 8. ENVÍOS Y DOMICILIO -->
-            <div id="sec-envios" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Envíos y domicilio</h4>
-                <div class="grid-3 form-group">
-                    <div><label><input type="checkbox" id="env-domicilio" style="width:auto;"> Envíos a domicilio activos</label></div>
-                    <div><label><input type="checkbox" id="env-recogida" style="width:auto;"> Recogida en tienda activa</label></div>
-                    <div><label>Tiempo estimado</label><input type="text" id="env-tiempo" placeholder="Ej: 12 a 24 horas"></div>
-                </div>
-                <div class="grid-3 form-group">
-                    <div><label>Municipio / Zona *</label><input type="text" id="zona-nombre" placeholder="Ej: Centro"></div>
-                    <div><label>Tarifa envío (USD) *</label><input type="number" step="0.01" id="zona-tarifa" placeholder="0.00"></div>
-                    <div style="display:flex; align-items:flex-end;">
-                        <button class="btn-blue" style="width:100%;" onclick="agregarZona()">+ Agregar Zona</button>
-                    </div>
-                </div>
-                <button class="btn-neu" style="margin-bottom:14px;" onclick="guardarAjustesEnvio()">Guardar Ajustes de Envío</button>
-                <div id="lista-zonas"></div>
-            </div>
-
-            <!-- 9. MENSAJES Y CONTROL -->
-            <div id="sec-mensajes" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Mensajes y control</h4>
-                <div class="grid-2 form-group">
-                    <div>
-                        <label>Estado de tienda</label>
-                        <select id="ctrl-estado">
-                            <option value="ABIERTO">ABIERTO</option>
-                            <option value="CERRADO">CERRADO</option>
-                        </select>
-                    </div>
-                    <div style="display:flex; align-items:flex-end;">
-                        <label><input type="checkbox" id="ctrl-aceptar-pedidos" style="width:auto;"> Aceptar pedidos en línea</label>
-                    </div>
-                </div>
+            <!-- 4. Envíos a Domicilio -->
+            <div id="adm-envios" class="neu-box section-panel hidden">
                 <div class="form-group">
-                    <label>Anuncio / Mensaje visible en tienda</label>
-                    <textarea id="ctrl-anuncio" rows="2" placeholder="Mensaje para tus clientes..."></textarea>
+                    <label><input type="checkbox" id="cfg-envio-activo"> Activar envíos a domicilio</label>
                 </div>
-                <button class="btn-blue" onclick="guardarControlMensajes()">Guardar Control y Mensajes</button>
+                <div class="grid-2 form-group">
+                    <div><label>Municipio / Zona</label><input type="text" id="env-zona" placeholder="Ej: Centro Habana"></div>
+                    <div><label>Tarifa envío (USD)</label><input type="number" step="0.01" id="env-precio" placeholder="Ej: 3.00"></div>
+                </div>
+                <button class="btn-blue" style="margin-bottom:16px;" onclick="agregarZonaEnvio()">Agregar Zona</button>
+                <div id="lista-envios-adm"></div>
             </div>
 
-            <!-- 10. VENDEDORES -->
-            <div id="sec-vendedores" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Vendedores</h4>
-                <div class="grid-3 form-group">
-                    <div><label>Nombre *</label><input type="text" id="vend-nombre" placeholder="Nombre del vendedor"></div>
-                    <div><label>Teléfono / WhatsApp</label><input type="text" id="vend-tel" placeholder="Ej: 535..."></div>
-                    <div style="display:flex; align-items:flex-end;">
-                        <button class="btn-blue" style="width:100%;" onclick="agregarVendedor()">+ Agregar Vendedor</button>
-                    </div>
+            <!-- 5. Mensajes, Sugerencias y Métodos de Pago -->
+            <div id="adm-extra" class="neu-box section-panel hidden">
+                <div class="form-group">
+                    <label><input type="checkbox" id="cfg-aviso-activo"> Mostrar mensaje / promoción en la tienda</label>
                 </div>
-                <div id="lista-vendedores"></div>
-            </div>
-
-            <!-- 11. CUPONES -->
-            <div id="sec-cupones" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Cupones</h4>
-                <div class="grid-3 form-group">
-                    <div><label>Código *</label><input type="text" id="cup-codigo" placeholder="Ej: PROMO10"></div>
-                    <div><label>Descuento (%) *</label><input type="number" step="1" id="cup-desc" placeholder="Ej: 10"></div>
-                    <div style="display:flex; align-items:flex-end;">
-                        <button class="btn-blue" style="width:100%;" onclick="agregarCupon()">+ Crear Cupón</button>
-                    </div>
+                <div class="form-group"><input type="text" id="cfg-aviso-texto" placeholder="Ej: ¡Entrega en 12-24h y pagas al recibir!"></div>
+                <h4 style="margin:14px 0 8px 0;">Métodos de pago activos</h4>
+                <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:16px;">
+                    <label><input type="checkbox" id="pay-zelle"> Zelle</label>
+                    <label><input type="checkbox" id="pay-bizum"> Bizum</label>
+                    <label><input type="checkbox" id="pay-cash"> Cash / Efectivo</label>
                 </div>
-                <div id="lista-cupones"></div>
-            </div>
-
-            <!-- 12. FIDELIDAD (CRÉDITO PROMOCIONAL, NIVELES, REFERIDOS) -->
-            <div id="sec-fidelidad" class="neu-box section-panel hidden">
-                <h4 style="margin-bottom:14px;">Fidelidad: Crédito promocional, Niveles y Referidos</h4>
-                <div class="grid-3 form-group">
-                    <div><label>Crédito promocional inicial (USD)</label><input type="number" step="0.01" id="fid-credito"></div>
-                    <div><label>Nivel activo</label><input type="text" id="fid-nivel" placeholder="Ej: Bronce / Plata / Oro"></div>
-                    <div><label>Bono por referido (USD)</label><input type="number" step="0.01" id="fid-referido"></div>
-                </div>
-                <button class="btn-blue" onclick="guardarFidelidad()">Guardar Programa de Fidelidad</button>
+                <button class="btn-blue" onclick="guardarExtra()">Guardar Cambios</button>
+                <h4 style="margin:18px 0 8px 0;">Reseñas / Sugerencias recibidas</h4>
+                <div id="lista-sugerencias-adm"></div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    const STORAGE_KEY = 'tienda_neu_sin_precarga_v1';
-    let tienda = null;
-    let monedaActual = 'USD';
-    let carrito = {};
+    // Configura aquí tu proyecto Supabase si deseas persistencia remota
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+    const sb = (SUPABASE_URL && SUPABASE_ANON_KEY) ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-    function toast(msg) {
-        const el = document.getElementById('toast');
+    const STORAGE_KEY = "tienda_neu_state_v1";
+    const defaultState = {
+        config: {
+            nombre: "Cesta Familiar Online",
+            desc: "Alimentos y productos básicos con entrega a domicilio.",
+            pin: "1234",
+            estado: "ABIERTO",
+            horario: "08:00 - 20:00",
+            wa: "5358616194",
+            ubicacion: "Entrega a domicilio",
+            logo: "",
+            banner: "",
+            envioActivo: true,
+            avisoActivo: false,
+            avisoTexto: "",
+            pagos: { zelle: true, bizum: true, cash: true }
+        },
+        monedas: [
+            { code: "USD", label: "USD ($)", rate: 1, active: true },
+            { code: "EUR", label: "EUR (€)", rate: 0.92, active: true },
+            { code: "MLC", label: "MLC", rate: 1, active: true },
+            { code: "CUP", label: "CUP", rate: 320, active: true }
+        ],
+        monedaActual: "USD",
+        categorias: ["Combos", "Alimentos", "Bebidas"],
+        productos: [
+            { id: 1, cat: "Combos", nombre: "Combo Familiar Básico", precio: 25, desc: "Arroz, frijoles, aceite y azúcar.", img: "", agotado: false }
+        ],
+        envios: [
+            { id: 1, zona: "Zona Principal", precio: 2 }
+        ],
+        resenas: [],
+        carrito: {}
+    };
+
+    let state = loadState();
+    let categoriaActiva = "TODAS";
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+        } catch {
+            return structuredClone(defaultState);
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById("toast");
         el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function guardarEstado() {
-        if (tienda) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tienda));
+    function formatMoney(usdAmount) {
+        const m = state.monedas.find(x => x.code === state.monedaActual) || state.monedas[0];
+        const val = (Number(usdAmount || 0) * Number(m.rate || 1)).toFixed(2);
+        return `${val} ${m.code}`;
+    }
+
+    function renderTienda() {
+        const c = state.config;
+        document.getElementById("hdr-nombre").textContent = c.nombre;
+        document.getElementById("hdr-horario").textContent = c.horario;
+        const est = document.getElementById("hdr-estado");
+        est.textContent = c.estado;
+        est.className = c.estado === "ABIERTO" ? "pill-open" : "pill-closed";
+        if (c.logo) document.getElementById("hdr-logo").src = c.logo;
+        if (c.banner) document.getElementById("img-banner").src = c.banner;
+
+        document.getElementById("hero-nombre").textContent = c.nombre;
+        document.getElementById("hero-desc").textContent = c.desc;
+        document.getElementById("hero-ubicacion").textContent = c.ubicacion ? `📍 ${c.ubicacion}` : "";
+
+        const avisoEl = document.getElementById("hero-aviso");
+        if (c.avisoActivo && c.avisoTexto) {
+            avisoEl.textContent = `📢 ${c.avisoTexto}`;
+            avisoEl.classList.remove("hidden");
         } else {
-            localStorage.removeItem(STORAGE_KEY);
-        }
-    }
-
-    function cargarEstado() {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        tienda = raw ? JSON.parse(raw) : null;
-        if (tienda && tienda.monedas && tienda.monedas.predeterminada) {
-            monedaActual = tienda.monedas.predeterminada;
-        }
-        renderizarTodo();
-    }
-
-    function crearTiendaInicial() {
-        const nombre = document.getElementById('init-nombre').value.trim();
-        const pin = document.getElementById('init-pin').value.trim();
-        const wa = document.getElementById('init-wa').value.trim();
-        if (!nombre || !pin || !wa) {
-            return toast('Completa nombre, PIN y WhatsApp');
+            avisoEl.classList.add("hidden");
         }
 
-        tienda = {
-            negocio: {
-                nombre,
-                eslogan: '',
-                descripcion: '',
-                logo: '',
-                banner: '',
-                telefono: '',
-                whatsapp: wa,
-                email: '',
-                direccion: '',
-                horario: '',
-                pin
-            },
-            monedas: {
-                predeterminada: 'USD',
-                activas: { USD: true, EUR: false, MLC: false, CUP: false },
-                tasas: { USD: 1, EUR: 0.92, MLC: 1, CUP: 320 },
-                extras: []
-            },
-            categorias: [],
-            productos: [],
-            combos: [],
-            pedidos: [],
-            envios: {
-                domicilio: true,
-                recogida: false,
-                tiempo: '12 a 24 horas',
-                zonas: []
-            },
-            control: {
-                estado: 'ABIERTO',
-                aceptarPedidos: true,
-                anuncio: ''
-            },
-            vendedores: [],
-            cupones: [],
-            fidelidad: {
-                credito: 0,
-                nivel: 'Estándar',
-                referido: 0
-            }
-        };
+        // Selector de monedas
+        const selMon = document.getElementById("select-moneda");
+        const activas = state.monedas.filter(m => m.active);
+        selMon.innerHTML = activas.map(m => `<option value="${m.code}" ${m.code === state.monedaActual ? "selected" : ""}>${m.label}</option>`).join("");
 
-        monedaActual = 'USD';
-        guardarEstado();
-        toast('Tienda creada');
-        renderizarTodo();
-        cargarFormulariosAdmin();
-    }
+        // Pestañas
+        const tabs = document.getElementById("tabs-categorias");
+        tabs.innerHTML = `
+            <button class="tab-btn ${categoriaActiva === "TODAS" ? "active" : ""}" onclick="filtrarCategoria('TODAS')">Todo</button>
+            ${state.categorias.map(cat => `<button class="tab-btn ${categoriaActiva === cat ? "active" : ""}" onclick="filtrarCategoria('${cat}')">${cat}</button>`).join("")}
+            <button class="tab-btn" onclick="toggleResenas()">⭐ Reseñas</button>
+        `;
 
-    function resetearTiendaCompleta() {
-        tienda = null;
-        carrito = {};
-        guardarEstado();
-        toast('Tienda eliminada');
-        renderizarTodo();
-        document.getElementById('admin-dashboard').classList.add('hidden');
-        document.getElementById('admin-auth').classList.remove('hidden');
-    }
-
-    function abrirAdmin() {
-        document.getElementById('vista-vacia').classList.add('hidden');
-        document.getElementById('vista-tienda').classList.add('hidden');
-        document.getElementById('vista-admin').classList.remove('hidden');
-
-        if (!tienda) {
-            document.getElementById('admin-auth').classList.remove('hidden');
-            document.getElementById('admin-dashboard').classList.add('hidden');
-        } else {
-            document.getElementById('admin-auth').classList.add('hidden');
-            document.getElementById('admin-dashboard').classList.remove('hidden');
-            cargarFormulariosAdmin();
-        }
-    }
-
-    function volverATienda() {
-        document.getElementById('vista-admin').classList.add('hidden');
-        renderizarTodo();
-    }
-
-    function switchSec(sec, btn) {
-        document.querySelectorAll('#admin-dashboard .tabs-container .tab-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        document.querySelectorAll('#admin-dashboard .section-panel:not(:first-child)').forEach(p => p.classList.add('hidden'));
-        const target = document.getElementById('sec-' + sec);
-        if (target) target.classList.remove('hidden');
-        if (sec === 'resumen') renderResumen();
-    }
-
-    function cargarFormulariosAdmin() {
-        if (!tienda) return;
-        document.getElementById('adm-titulo-tienda').textContent = tienda.negocio.nombre;
-        document.getElementById('adm-subtitulo-tienda').textContent = 'Estado: ' + tienda.control.estado + ' · WhatsApp: ' + tienda.negocio.whatsapp;
-
-        // Negocio
-        document.getElementById('neg-nombre').value = tienda.negocio.nombre || '';
-        document.getElementById('neg-eslogan').value = tienda.negocio.eslogan || '';
-        document.getElementById('neg-desc').value = tienda.negocio.descripcion || '';
-        document.getElementById('neg-logo').value = tienda.negocio.logo || '';
-        document.getElementById('neg-banner').value = tienda.negocio.banner || '';
-        document.getElementById('neg-tel').value = tienda.negocio.telefono || '';
-        document.getElementById('neg-wa').value = tienda.negocio.whatsapp || '';
-        document.getElementById('neg-email').value = tienda.negocio.email || '';
-        document.getElementById('neg-dir').value = tienda.negocio.direccion || '';
-        document.getElementById('neg-horario').value = tienda.negocio.horario || '';
-        document.getElementById('neg-pin').value = tienda.negocio.pin || '';
-
-        // Monedas
-        document.getElementById('mon-predeterminada').value = tienda.monedas.predeterminada || 'USD';
-        document.getElementById('mon-act-usd').checked = !!tienda.monedas.activas.USD;
-        document.getElementById('mon-act-eur').checked = !!tienda.monedas.activas.EUR;
-        document.getElementById('mon-act-mlc').checked = !!tienda.monedas.activas.MLC;
-        document.getElementById('mon-act-cup').checked = !!tienda.monedas.activas.CUP;
-        document.getElementById('mon-tasa-usd').value = tienda.monedas.tasas.USD ?? 1;
-        document.getElementById('mon-tasa-eur').value = tienda.monedas.tasas.EUR ?? 0.92;
-        document.getElementById('mon-tasa-mlc').value = tienda.monedas.tasas.MLC ?? 1;
-        document.getElementById('mon-tasa-cup').value = tienda.monedas.tasas.CUP ?? 320;
-
-        // Envíos y control
-        document.getElementById('env-domicilio').checked = !!tienda.envios.domicilio;
-        document.getElementById('env-recogida').checked = !!tienda.envios.recogida;
-        document.getElementById('env-tiempo').value = tienda.envios.tiempo || '';
-        document.getElementById('ctrl-estado').value = tienda.control.estado || 'ABIERTO';
-        document.getElementById('ctrl-aceptar-pedidos').checked = !!tienda.control.aceptarPedidos;
-        document.getElementById('ctrl-anuncio').value = tienda.control.anuncio || '';
-
-        // Fidelidad
-        document.getElementById('fid-credito').value = tienda.fidelidad.credito ?? 0;
-        document.getElementById('fid-nivel').value = tienda.fidelidad.nivel || '';
-        document.getElementById('fid-referido').value = tienda.fidelidad.referido ?? 0;
-
-        renderResumen();
-        renderCategoriasAdm();
-        renderProductosAdm();
-        renderCombosAdm();
-        renderPedidosAdm();
-        renderZonasAdm();
-        renderVendedoresAdm();
-        renderCuponesAdm();
-    }
-
-    function guardarNegocio() {
-        tienda.negocio.nombre = document.getElementById('neg-nombre').value.trim() || tienda.negocio.nombre;
-        tienda.negocio.eslogan = document.getElementById('neg-eslogan').value.trim();
-        tienda.negocio.descripcion = document.getElementById('neg-desc').value.trim();
-        tienda.negocio.logo = document.getElementById('neg-logo').value.trim();
-        tienda.negocio.banner = document.getElementById('neg-banner').value.trim();
-        tienda.negocio.telefono = document.getElementById('neg-tel').value.trim();
-        tienda.negocio.whatsapp = document.getElementById('neg-wa').value.trim();
-        tienda.negocio.email = document.getElementById('neg-email').value.trim();
-        tienda.negocio.direccion = document.getElementById('neg-dir').value.trim();
-        tienda.negocio.horario = document.getElementById('neg-horario').value.trim();
-        tienda.negocio.pin = document.getElementById('neg-pin').value.trim() || tienda.negocio.pin;
-        guardarEstado();
-        cargarFormulariosAdmin();
-        toast('Info del negocio guardada');
-    }
-
-    function guardarMonedas() {
-        tienda.monedas.predeterminada = document.getElementById('mon-predeterminada').value;
-        tienda.monedas.activas.USD = document.getElementById('mon-act-usd').checked;
-        tienda.monedas.activas.EUR = document.getElementById('mon-act-eur').checked;
-        tienda.monedas.activas.MLC = document.getElementById('mon-act-mlc').checked;
-        tienda.monedas.activas.CUP = document.getElementById('mon-act-cup').checked;
-        tienda.monedas.tasas.USD = parseFloat(document.getElementById('mon-tasa-usd').value) || 1;
-        tienda.monedas.tasas.EUR = parseFloat(document.getElementById('mon-tasa-eur').value) || 0.92;
-        tienda.monedas.tasas.MLC = parseFloat(document.getElementById('mon-tasa-mlc').value) || 1;
-        tienda.monedas.tasas.CUP = parseFloat(document.getElementById('mon-tasa-cup').value) || 320;
-
-        const extraCod = document.getElementById('mon-nueva-cod').value.trim().toUpperCase();
-        const extraTasa = parseFloat(document.getElementById('mon-nueva-tasa').value);
-        if (extraCod && extraTasa > 0) {
-            tienda.monedas.activas[extraCod] = true;
-            tienda.monedas.tasas[extraCod] = extraTasa;
-            document.getElementById('mon-nueva-cod').value = '';
-            document.getElementById('mon-nueva-tasa').value = '';
-        }
-
-        monedaActual = tienda.monedas.predeterminada;
-        guardarEstado();
-        toast('Monedas actualizadas');
-    }
-
-    function agregarCategoria() {
-        const nombre = document.getElementById('cat-nombre').value.trim();
-        if (!nombre) return toast('Escribe un nombre de categoría');
-        tienda.categorias.push({ id: 'cat_' + Date.now(), nombre });
-        document.getElementById('cat-nombre').value = '';
-        guardarEstado();
-        renderCategoriasAdm();
-        toast('Categoría agregada');
-    }
-
-    function renderCategoriasAdm() {
-        const sel = document.getElementById('prod-cat');
-        sel.innerHTML = '<option value="">Sin categoría</option>' + tienda.categorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
-        document.getElementById('lista-categorias').innerHTML = tienda.categorias.length
-            ? tienda.categorias.map(c => `<div class="neu-inset item-row"><span>${c.nombre}</span><button class="btn-danger" onclick="eliminarItem('categorias','${c.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin categorías aún.</p>';
-    }
-
-    function agregarProducto() {
-        const nombre = document.getElementById('prod-nombre').value.trim();
-        const precio = parseFloat(document.getElementById('prod-precio').value);
-        if (!nombre || isNaN(precio) || precio <= 0) return toast('Completa nombre y precio válido');
-        tienda.productos.push({
-            id: 'prod_' + Date.now(),
-            nombre,
-            precio,
-            categoriaId: document.getElementById('prod-cat').value,
-            imagen: document.getElementById('prod-img').value.trim(),
-            descripcion: document.getElementById('prod-desc').value.trim()
-        });
-        document.getElementById('prod-nombre').value = '';
-        document.getElementById('prod-precio').value = '';
-        document.getElementById('prod-img').value = '';
-        document.getElementById('prod-desc').value = '';
-        guardarEstado();
-        renderProductosAdm();
-        toast('Producto agregado');
-    }
-
-    function renderProductosAdm() {
-        document.getElementById('lista-productos-adm').innerHTML = tienda.productos.length
-            ? tienda.productos.map(p => `<div class="neu-inset item-row"><div><strong>${p.nombre}</strong> · $${p.precio.toFixed(2)}</div><button class="btn-danger" onclick="eliminarItem('productos','${p.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin productos aún.</p>';
-    }
-
-    function agregarCombo() {
-        const nombre = document.getElementById('combo-nombre').value.trim();
-        const precio = parseFloat(document.getElementById('combo-precio').value);
-        if (!nombre || isNaN(precio) || precio <= 0) return toast('Completa nombre y precio del combo');
-        tienda.combos.push({
-            id: 'cmb_' + Date.now(),
-            nombre,
-            precio,
-            detalle: document.getElementById('combo-detalle').value.trim()
-        });
-        document.getElementById('combo-nombre').value = '';
-        document.getElementById('combo-precio').value = '';
-        document.getElementById('combo-detalle').value = '';
-        guardarEstado();
-        renderCombosAdm();
-        toast('Combo agregado');
-    }
-
-    function renderCombosAdm() {
-        document.getElementById('lista-combos').innerHTML = tienda.combos.length
-            ? tienda.combos.map(c => `<div class="neu-inset item-row"><div><strong>${c.nombre}</strong> ($${c.precio.toFixed(2)}) — ${c.detalle || ''}</div><button class="btn-danger" onclick="eliminarItem('combos','${c.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin combos aún.</p>';
-    }
-
-    function guardarAjustesEnvio() {
-        tienda.envios.domicilio = document.getElementById('env-domicilio').checked;
-        tienda.envios.recogida = document.getElementById('env-recogida').checked;
-        tienda.envios.tiempo = document.getElementById('env-tiempo').value.trim();
-        guardarEstado();
-        toast('Ajustes de envío guardados');
-    }
-
-    function agregarZona() {
-        const nombre = document.getElementById('zona-nombre').value.trim();
-        const tarifa = parseFloat(document.getElementById('zona-tarifa').value);
-        if (!nombre || isNaN(tarifa) || tarifa < 0) return toast('Completa zona y tarifa');
-        tienda.envios.zonas.push({ id: 'zon_' + Date.now(), nombre, tarifa });
-        document.getElementById('zona-nombre').value = '';
-        document.getElementById('zona-tarifa').value = '';
-        guardarEstado();
-        renderZonasAdm();
-        toast('Zona agregada');
-    }
-
-    function renderZonasAdm() {
-        document.getElementById('lista-zonas').innerHTML = tienda.envios.zonas.length
-            ? tienda.envios.zonas.map(z => `<div class="neu-inset item-row"><span>${z.nombre} — $${z.tarifa.toFixed(2)}</span><button class="btn-danger" onclick="eliminarZona('${z.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin zonas de envío aún.</p>';
-    }
-
-    function eliminarZona(id) {
-        tienda.envios.zonas = tienda.envios.zonas.filter(z => z.id !== id);
-        guardarEstado();
-        renderZonasAdm();
-    }
-
-    function guardarControlMensajes() {
-        tienda.control.estado = document.getElementById('ctrl-estado').value;
-        tienda.control.aceptarPedidos = document.getElementById('ctrl-aceptar-pedidos').checked;
-        tienda.control.anuncio = document.getElementById('ctrl-anuncio').value.trim();
-        guardarEstado();
-        cargarFormulariosAdmin();
-        toast('Control y mensajes guardados');
-    }
-
-    function agregarVendedor() {
-        const nombre = document.getElementById('vend-nombre').value.trim();
-        if (!nombre) return toast('Escribe el nombre del vendedor');
-        tienda.vendedores.push({ id: 'vnd_' + Date.now(), nombre, tel: document.getElementById('vend-tel').value.trim() });
-        document.getElementById('vend-nombre').value = '';
-        document.getElementById('vend-tel').value = '';
-        guardarEstado();
-        renderVendedoresAdm();
-        toast('Vendedor agregado');
-    }
-
-    function renderVendedoresAdm() {
-        document.getElementById('lista-vendedores').innerHTML = tienda.vendedores.length
-            ? tienda.vendedores.map(v => `<div class="neu-inset item-row"><span>${v.nombre} ${v.tel ? '· ' + v.tel : ''}</span><button class="btn-danger" onclick="eliminarItem('vendedores','${v.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin vendedores registrados.</p>';
-    }
-
-    function agregarCupon() {
-        const codigo = document.getElementById('cup-codigo').value.trim().toUpperCase();
-        const desc = parseFloat(document.getElementById('cup-desc').value);
-        if (!codigo || isNaN(desc) || desc <= 0 || desc > 100) return toast('Código y % válidos (1-100)');
-        tienda.cupones.push({ id: 'cup_' + Date.now(), codigo, desc });
-        document.getElementById('cup-codigo').value = '';
-        document.getElementById('cup-desc').value = '';
-        guardarEstado();
-        renderCuponesAdm();
-        toast('Cupón creado');
-    }
-
-    function renderCuponesAdm() {
-        document.getElementById('lista-cupones').innerHTML = tienda.cupones.length
-            ? tienda.cupones.map(c => `<div class="neu-inset item-row"><span><strong>${c.codigo}</strong> — ${c.desc}% desc.</span><button class="btn-danger" onclick="eliminarItem('cupones','${c.id}')">Eliminar</button></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin cupones creados.</p>';
-    }
-
-    function guardarFidelidad() {
-        tienda.fidelidad.credito = parseFloat(document.getElementById('fid-credito').value) || 0;
-        tienda.fidelidad.nivel = document.getElementById('fid-nivel').value.trim() || 'Estándar';
-        tienda.fidelidad.referido = parseFloat(document.getElementById('fid-referido').value) || 0;
-        guardarEstado();
-        toast('Fidelidad guardada');
-    }
-
-    function eliminarItem(campo, id) {
-        tienda[campo] = tienda[campo].filter(item => item.id !== id);
-        guardarEstado();
-        cargarFormulariosAdmin();
-    }
-
-    function renderPedidosAdm() {
-        document.getElementById('lista-pedidos').innerHTML = tienda.pedidos.length
-            ? tienda.pedidos.map(p => `<div class="neu-inset item-row"><div><strong>${p.cliente}</strong> · ${p.totalTxt}<br><span style="font-size:0.78rem; color:var(--text-muted);">${p.fecha}</span></div></div>`).join('')
-            : '<p style="color:var(--text-muted); font-size:0.85rem;">Sin pedidos todavía.</p>';
-    }
-
-    function renderResumen() {
-        const cards = [
-            ['Productos', tienda.productos.length],
-            ['Combos', tienda.combos.length],
-            ['Pedidos', tienda.pedidos.length],
-            ['Zonas de envío', tienda.envios.zonas.length],
-            ['Cupones activos', tienda.cupones.length],
-            ['Nivel fidelidad', tienda.fidelidad.nivel || 'Estándar']
-        ];
-        document.getElementById('resumen-metricas').innerHTML = cards.map(([k, v]) => `
-            <div class="neu-inset" style="padding:16px; text-align:center;">
-                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">${k}</div>
-                <div style="font-size:1.4rem; font-weight:800; color:var(--blue-primary); margin-top:4px;">${v}</div>
-            </div>
-        `).join('');
-    }
-
-    // ==================== RENDER TIENDA CLIENTE ====================
-    function convertirMoneda(montoUSD) {
-        const tasa = tienda?.monedas?.tasas?.[monedaActual] ?? 1;
-        return montoUSD * tasa;
-    }
-
-    function fmtPrecio(montoUSD) {
-        return `${monedaActual} ${convertirMoneda(montoUSD).toFixed(2)}`;
-    }
-
-    function renderizarTodo() {
-        if (!tienda) {
-            document.getElementById('vista-vacia').classList.remove('hidden');
-            document.getElementById('vista-tienda').classList.add('hidden');
-            return;
-        }
-
-        document.getElementById('vista-vacia').classList.add('hidden');
-        document.getElementById('vista-tienda').classList.remove('hidden');
-
-        document.getElementById('hdr-nombre').textContent = tienda.negocio.nombre;
-        document.getElementById('hdr-eslogan').textContent = tienda.negocio.eslogan || '';
-        document.getElementById('hdr-horario').textContent = tienda.negocio.horario || '';
-        const est = document.getElementById('hdr-estado');
-        est.textContent = tienda.control.estado;
-        est.className = tienda.control.estado === 'ABIERTO' ? 'pill-open' : 'pill-closed';
-
-        if (tienda.negocio.logo) document.getElementById('hdr-logo').src = tienda.negocio.logo;
-        if (tienda.negocio.banner) document.getElementById('img-banner').src = tienda.negocio.banner;
-
-        document.getElementById('hero-nombre').textContent = tienda.negocio.nombre;
-        document.getElementById('hero-desc').textContent = tienda.negocio.descripcion || '';
-        document.getElementById('hero-contacto').textContent = [tienda.negocio.direccion, tienda.negocio.telefono, tienda.negocio.email].filter(Boolean).join(' · ');
-        document.getElementById('footer-contacto').textContent = [tienda.negocio.whatsapp && 'WhatsApp: ' + tienda.negocio.whatsapp, tienda.negocio.email, tienda.negocio.direccion].filter(Boolean).join(' · ');
-        document.getElementById('footer-copy').textContent = `© 2026 ${tienda.negocio.nombre}. Todos los derechos reservados.`;
-
-        const anuncioEl = document.getElementById('anuncio-tienda');
-        if (tienda.control.anuncio) {
-            anuncioEl.textContent = tienda.control.anuncio;
-            anuncioEl.classList.remove('hidden');
-        } else {
-            anuncioEl.classList.add('hidden');
-        }
-
-        // Selector monedas activas
-        const selMon = document.getElementById('select-moneda');
-        const activas = Object.entries(tienda.monedas.activas || {}).filter(([, v]) => v).map(([k]) => k);
-        if (!activas.length) activas.push('USD');
-        if (!activas.includes(monedaActual)) monedaActual = activas[0];
-        selMon.innerHTML = activas.map(m => `<option value="${m}" ${m === monedaActual ? 'selected' : ''}>${m}</option>`).join('');
-
-        // Tabs categorías
-        const tabs = document.getElementById('tabs-tienda');
-        tabs.innerHTML = `<button class="tab-btn active" onclick="filtrarCat('todos', this)">Todos</button>` +
-            tienda.categorias.map(c => `<button class="tab-btn" onclick="filtrarCat('${c.id}', this)">${c.nombre}</button>`).join('') +
-            (tienda.combos.length ? `<button class="tab-btn" onclick="filtrarCat('combos', this)">Combos</button>` : '');
-
-        renderCatalogo('todos');
-        actualizarCarritoUI();
-    }
-
-    function cambiarMoneda() {
-        monedaActual = document.getElementById('select-moneda').value;
-        renderCatalogo('todos');
-        actualizarCarritoUI();
-        if (!document.getElementById('panel-checkout').classList.contains('hidden')) {
-            actualizarTotalesCheckout();
-        }
-    }
-
-    function filtrarCat(filtro, btn) {
-        document.querySelectorAll('#tabs-tienda .tab-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        renderCatalogo(filtro);
-    }
-
-    function renderCatalogo(filtro) {
-        const cont = document.getElementById('grid-catalogo');
-        const items = [];
-
-        if (filtro !== 'combos') {
-            tienda.productos
-                .filter(p => filtro === 'todos' || p.categoriaId === filtro)
-                .forEach(p => items.push({ id: p.id, nombre: p.nombre, desc: p.descripcion, precio: p.precio, img: p.imagen }));
-        }
-
-        if (filtro === 'todos' || filtro === 'combos') {
-            tienda.combos.forEach(c => items.push({ id: c.id, nombre: '🎁 ' + c.nombre, desc: c.detalle, precio: c.precio, img: '' }));
-        }
-
-        if (!items.length) {
-            cont.innerHTML = '<div class="neu-box section-panel" style="text-align:center; color:var(--text-muted);">No hay productos ni combos cargados aún.</div>';
-            return;
-        }
-
-        cont.innerHTML = `<div class="products-grid">` + items.map(it => {
-            const qty = carrito[it.id]?.qty || 0;
+        // Productos
+        const grid = document.getElementById("grid-productos");
+        const catsMostrar = categoriaActiva === "TODAS" ? state.categorias : [categoriaActiva];
+        grid.innerHTML = catsMostrar.map(cat => {
+            const prods = state.productos.filter(p => p.cat === cat);
             return `
-                <div class="neu-box product-card">
-                    <div>
-                        ${it.img ? `<img src="${it.img}" class="img-card" alt="${it.nombre}">` : ''}
-                        <div class="prod-title">${it.nombre}</div>
-                        <div class="prod-desc">${it.desc || ''}</div>
-                    </div>
-                    <div>
-                        <div class="prod-price">${fmtPrecio(it.precio)}</div>
-                        <div class="qty-controls">
-                            <button class="btn-neu" onclick="cambiarQty('${it.id}', -1, '${it.nombre.replace(/'/g, '')}', ${it.precio})">-</button>
-                            <div class="neu-inset qty-box">${qty}</div>
-                            <button class="btn-neu" onclick="cambiarQty('${it.id}', 1, '${it.nombre.replace(/'/g, '')}', ${it.precio})">+</button>
-                        </div>
+                <div class="category-block" id="cat-${cat.replace(/\s+/g, "-")}">
+                    <div class="category-heading">${cat}</div>
+                    <div class="products-grid">
+                        ${prods.map(p => {
+                            const qty = state.carrito[p.id] || 0;
+                            return `
+                                <div class="neu-box product-card ${p.agotado ? "is-agotado" : ""}">
+                                    ${p.agotado ? `<span class="badge-agotado">AGOTADO</span>` : ""}
+                                    <div>
+                                        <img src="${p.img || "https://via.placeholder.com/300x300?text=Producto"}" class="img-card" alt="${p.nombre}">
+                                        <div class="prod-title">${p.nombre}</div>
+                                        <div class="prod-desc">${p.desc || ""}</div>
+                                    </div>
+                                    <div>
+                                        <div class="prod-price">${formatMoney(p.precio)}</div>
+                                        ${p.agotado ? `<div class="btn-agotado-disabled">No disponible</div>` : `
+                                            <div class="qty-controls">
+                                                <button class="btn-neu" onclick="cambiarQty(${p.id}, -1)">-</button>
+                                                <div class="neu-inset qty-box">${qty}</div>
+                                                <button class="btn-neu" onclick="cambiarQty(${p.id}, 1)">+</button>
+                                            </div>
+                                        `}
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
                     </div>
                 </div>
             `;
-        }).join('') + `</div>`;
+        }).join("");
+
+        // Footer pagos y contacto
+        const pagos = [];
+        if (c.pagos?.zelle) pagos.push(`<div class="pay-badge pay-zelle">Ƶ Zelle</div>`);
+        if (c.pagos?.bizum) pagos.push(`<div class="pay-badge pay-bizum">⇄ bizum</div>`);
+        if (c.pagos?.cash) pagos.push(`<div class="pay-badge pay-cash">$ Cash</div>`);
+        document.getElementById("footer-pagos").innerHTML = pagos.join("");
+        document.getElementById("footer-contacto").innerHTML = `WhatsApp: ${c.wa} · ${c.ubicacion}`;
+
+        renderCarritoBar();
+        renderResenas();
     }
 
-    function cambiarQty(id, delta, nombre, precioUSD) {
-        if (!tienda.control.aceptarPedidos) return toast('La tienda no está aceptando pedidos ahora');
-        const actual = carrito[id]?.qty || 0;
-        const nuevo = Math.max(0, actual + delta);
-        if (nuevo === 0) delete carrito[id];
-        else carrito[id] = { id, nombre, precioUSD, qty: nuevo };
-        renderCatalogo('todos');
-        actualizarCarritoUI();
+    function cambiarMoneda() {
+        state.monedaActual = document.getElementById("select-moneda").value;
+        saveState();
+        renderTienda();
+        if (!document.getElementById("panel-checkout").classList.contains("hidden")) actualizarTotalesCheckout();
+    }
+
+    function filtrarCategoria(cat) {
+        categoriaActiva = cat;
+        renderTienda();
+    }
+
+    function irAProductos() {
+        document.getElementById("tabs-categorias").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cambiarQty(id, delta) {
+        const next = (state.carrito[id] || 0) + delta;
+        if (next <= 0) delete state.carrito[id];
+        else state.carrito[id] = next;
+        saveState();
+        renderTienda();
     }
 
     function vaciarCarrito() {
-        carrito = {};
-        renderCatalogo('todos');
-        actualizarCarritoUI();
+        state.carrito = {};
+        saveState();
+        renderTienda();
     }
 
-    function obtenerSubtotalUSD() {
-        return Object.values(carrito).reduce((acc, item) => acc + item.precioUSD * item.qty, 0);
+    function getSubtotalUSD() {
+        return Object.entries(state.carrito).reduce((acc, [id, qty]) => {
+            const p = state.productos.find(x => String(x.id) === String(id));
+            return acc + (p ? Number(p.precio) * qty : 0);
+        }, 0);
     }
 
-    function actualizarCarritoUI() {
-        const totalQty = Object.values(carrito).reduce((a, b) => a + b.qty, 0);
-        const bar = document.getElementById('floating-cart');
-        if (!totalQty) return bar.classList.add('hidden');
-        bar.classList.remove('hidden');
-        document.getElementById('cart-badge').textContent = totalQty;
-        document.getElementById('cart-total-txt').textContent = fmtPrecio(obtenerSubtotalUSD());
-    }
-
-    function irACatalogo() {
-        document.getElementById('grid-catalogo').scrollIntoView({ behavior: 'smooth' });
+    function renderCarritoBar() {
+        const totalQty = Object.values(state.carrito).reduce((a, b) => a + b, 0);
+        const bar = document.getElementById("floating-cart");
+        if (totalQty <= 0) {
+            bar.classList.add("hidden");
+            return;
+        }
+        bar.classList.remove("hidden");
+        document.getElementById("cart-badge").textContent = totalQty;
+        document.getElementById("cart-total-txt").textContent = formatMoney(getSubtotalUSD());
     }
 
     function abrirCheckout() {
-        document.getElementById('contenido-catalogo').classList.add('hidden');
-        document.getElementById('floating-cart').classList.add('hidden');
-        document.getElementById('panel-checkout').classList.remove('hidden');
-
-        const selZona = document.getElementById('chk-zona');
-        selZona.innerHTML = tienda.envios.zonas.length
-            ? tienda.envios.zonas.map(z => `<option value="${z.tarifa}">${z.nombre} (${fmtPrecio(z.tarifa)})</option>`).join('')
-            : '<option value="0">Sin zona definida ($0.00)</option>';
-
-        document.getElementById('chk-credito-info').value = fmtPrecio(tienda.fidelidad.credito || 0) + ` (${tienda.fidelidad.nivel || 'Estándar'})`;
+        const sel = document.getElementById("chk-municipio");
+        if (!state.config.envioActivo || state.envios.length === 0) {
+            sel.innerHTML = `<option value="0">Recogida / Sin envío ($0.00)</option>`;
+        } else {
+            sel.innerHTML = state.envios.map(e => `<option value="${e.precio}">${e.zona} (+${formatMoney(e.precio)})</option>`).join("");
+        }
+        document.getElementById("panel-checkout").classList.remove("hidden");
         actualizarTotalesCheckout();
     }
 
     function cerrarCheckout() {
-        document.getElementById('panel-checkout').classList.add('hidden');
-        document.getElementById('contenido-catalogo').classList.remove('hidden');
-        actualizarCarritoUI();
+        document.getElementById("panel-checkout").classList.add("hidden");
     }
 
     function actualizarTotalesCheckout() {
-        const subUSD = obtenerSubtotalUSD();
-        const mod = document.getElementById('chk-modalidad').value;
-        const envioUSD = mod === 'domicilio' ? (parseFloat(document.getElementById('chk-zona').value) || 0) : 0;
-
-        const codCup = document.getElementById('chk-cupon').value.trim().toUpperCase();
-        const cupon = tienda.cupones.find(c => c.codigo === codCup);
-        const descUSD = cupon ? (subUSD * (cupon.desc / 100)) : 0;
-        const totalUSD = Math.max(0, subUSD + envioUSD - descUSD);
-
-        document.getElementById('chk-subtotal').textContent = 'Subtotal: ' + fmtPrecio(subUSD);
-        document.getElementById('chk-envio').textContent = 'Envío: ' + fmtPrecio(envioUSD);
-        document.getElementById('chk-descuento').textContent = 'Descuento: -' + fmtPrecio(descUSD);
-        document.getElementById('chk-total').textContent = 'Total a pagar: ' + fmtPrecio(totalUSD);
-        return totalUSD;
+        const sub = getSubtotalUSD();
+        const env = Number(document.getElementById("chk-municipio").value || 0);
+        document.getElementById("chk-subtotal").textContent = `Subtotal: ${formatMoney(sub)}`;
+        document.getElementById("chk-envio").textContent = `Envío: ${formatMoney(env)}`;
+        document.getElementById("chk-total").textContent = `Total a pagar: ${formatMoney(sub + env)}`;
     }
 
     function enviarPedidoWhatsApp() {
-        const nombre = document.getElementById('cli-nombre').value.trim();
-        const tel = document.getElementById('cli-telefono').value.trim();
-        const dir = document.getElementById('cli-direccion').value.trim();
-        if (!nombre || !tel || !dir) return toast('Completa nombre, teléfono y dirección');
+        const nombre = document.getElementById("cli-nombre").value.trim();
+        const tel = document.getElementById("cli-telefono").value.trim();
+        const calle = document.getElementById("cli-calle").value.trim();
+        const entre = document.getElementById("cli-entre").value.trim();
+        const num = document.getElementById("cli-numero").value.trim();
+        if (!nombre || !tel || !calle || !entre || !num) {
+            return showToast("Completa los campos obligatorios (*)");
+        }
+        const nota = document.getElementById("cli-nota").value.trim();
+        const zonaTxt = document.getElementById("chk-municipio").selectedOptions[0]?.textContent || "";
+        const sub = getSubtotalUSD();
+        const env = Number(document.getElementById("chk-municipio").value || 0);
 
-        const totalUSD = actualizarTotalesCheckout();
-        const totalTxt = fmtPrecio(totalUSD);
-        const detalle = Object.values(carrito).map(i => `• ${i.qty}x ${i.nombre} (${fmtPrecio(i.precioUSD * i.qty)})`).join('%0A');
+        const items = Object.entries(state.carrito).map(([id, qty]) => {
+            const p = state.productos.find(x => String(x.id) === String(id));
+            return p ? `- ${qty}x ${p.nombre} (${formatMoney(p.precio * qty)})` : "";
+        }).filter(Boolean).join("\n");
 
-        tienda.pedidos.unshift({
-            id: 'ped_' + Date.now(),
-            cliente: `${nombre} (${tel})`,
-            totalTxt,
-            fecha: new Date().toLocaleString()
-        });
-        guardarEstado();
-
-        const waNum = (tienda.negocio.whatsapp || '').replace(/\D/g, '');
-        const texto = `*Nuevo Pedido - ${tienda.negocio.nombre}*%0ACliente: ${nombre}%0ATel: ${tel}%0ADirección: ${dir}%0A%0A${detalle}%0A%0A*Total:* ${totalTxt}`;
-        if (waNum) window.open(`https://wa.me/${waNum}?text=${texto}`, '_blank');
-
-        carrito = {};
-        cerrarCheckout();
-        renderizarTodo();
-        toast('Pedido registrado');
+        const msg = `🛒 *Nuevo Pedido - ${state.config.nombre}*\n\n${items}\n\n*Zona:* ${zonaTxt}\n*Subtotal:* ${formatMoney(sub)}\n*Envío:* ${formatMoney(env)}\n*Total:* ${formatMoney(sub + env)}\n\n*Cliente:* ${nombre}\n*Tel:* ${tel}\n*Dirección:* ${calle} #${num} (e/ ${entre})\n${nota ? `*Nota:* ${nota}` : ""}`;
+        window.open(`https://wa.me/${state.config.wa}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    cargarEstado();
+    function toggleResenas() {
+        document.getElementById("seccion-resenas").classList.toggle("hidden");
+    }
+
+    function publicarResena() {
+        const nombre = document.getElementById("res-nombre").value.trim();
+        const estrellas = document.getElementById("res-estrellas").value;
+        const comentario = document.getElementById("res-comentario").value.trim();
+        if (!nombre || !comentario) return showToast("Escribe tu nombre y comentario");
+        state.resenas.unshift({ id: Date.now(), nombre, estrellas, comentario });
+        saveState();
+        document.getElementById("res-nombre").value = "";
+        document.getElementById("res-comentario").value = "";
+        renderResenas();
+        renderAdminExtra();
+        showToast("¡Publicado!");
+    }
+
+    function renderResenas() {
+        const box = document.getElementById("lista-resenas");
+        box.innerHTML = state.resenas.map(r => `
+            <div class="neu-box list-item-row">
+                <div>
+                    <strong>${r.nombre}</strong> · ${"⭐".repeat(Number(r.estrellas))}
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${r.comentario}</div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // ==================== ADMIN ====================
+    function checkAdminUrl() {
+        if (new URLSearchParams(window.location.search).get("admin") === "true") {
+            document.getElementById("vista-tienda").classList.add("hidden");
+            document.getElementById("vista-admin").classList.remove("hidden");
+        }
+    }
+
+    function volverATienda() {
+        document.getElementById("vista-admin").classList.add("hidden");
+        document.getElementById("vista-tienda").classList.remove("hidden");
+        renderTienda();
+    }
+
+    function iniciarSesionAdmin() {
+        if (document.getElementById("login-pin").value === state.config.pin) {
+            document.getElementById("admin-auth").classList.add("hidden");
+            document.getElementById("admin-dashboard").classList.remove("hidden");
+            cargarFormAdmin();
+        } else {
+            showToast("PIN incorrecto");
+        }
+    }
+
+    function switchAdminTab(tab, btn) {
+        ["general", "monedas", "catalogo", "envios", "extra"].forEach(t => {
+            document.getElementById(`adm-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll("#admin-dashboard .tab-btn").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+    }
+
+    function cargarFormAdmin() {
+        const c = state.config;
+        document.getElementById("cfg-nombre").value = c.nombre;
+        document.getElementById("cfg-pin").value = c.pin;
+        document.getElementById("cfg-desc").value = c.desc;
+        document.getElementById("cfg-estado").value = c.estado;
+        document.getElementById("cfg-horario").value = c.horario;
+        document.getElementById("cfg-wa").value = c.wa;
+        document.getElementById("cfg-logo").value = c.logo || "";
+        document.getElementById("cfg-banner").value = c.banner || "";
+        document.getElementById("cfg-ubicacion").value = c.ubicacion || "";
+        document.getElementById("cfg-envio-activo").checked = !!c.envioActivo;
+        document.getElementById("cfg-aviso-activo").checked = !!c.avisoActivo;
+        document.getElementById("cfg-aviso-texto").value = c.avisoTexto || "";
+        document.getElementById("pay-zelle").checked = !!c.pagos?.zelle;
+        document.getElementById("pay-bizum").checked = !!c.pagos?.bizum;
+        document.getElementById("pay-cash").checked = !!c.pagos?.cash;
+
+        renderAdminMonedas();
+        renderAdminCatalogo();
+        renderAdminEnvios();
+        renderAdminExtra();
+    }
+
+    function guardarConfig() {
+        const c = state.config;
+        c.nombre = document.getElementById("cfg-nombre").value.trim() || c.nombre;
+        c.pin = document.getElementById("cfg-pin").value.trim() || c.pin;
+        c.desc = document.getElementById("cfg-desc").value.trim();
+        c.estado = document.getElementById("cfg-estado").value;
+        c.horario = document.getElementById("cfg-horario").value.trim();
+        c.wa = document.getElementById("cfg-wa").value.trim();
+        c.logo = document.getElementById("cfg-logo").value.trim();
+        c.banner = document.getElementById("cfg-banner").value.trim();
+        c.ubicacion = document.getElementById("cfg-ubicacion").value.trim();
+        saveState();
+        showToast("Configuración guardada");
+    }
+
+    function renderAdminMonedas() {
+        document.getElementById("lista-monedas-adm").innerHTML = state.monedas.map((m, idx) => `
+            <div class="neu-inset list-item-row">
+                <label><input type="checkbox" id="mon-act-${idx}" ${m.active ? "checked" : ""}> ${m.label}</label>
+                <input type="number" step="0.01" id="mon-rate-${idx}" value="${m.rate}" style="width:130px;">
+            </div>
+        `).join("");
+    }
+
+    function guardarMonedas() {
+        state.monedas.forEach((m, idx) => {
+            m.active = document.getElementById(`mon-act-${idx}`).checked;
+            m.rate = Number(document.getElementById(`mon-rate-${idx}`).value || 1);
+        });
+        saveState();
+        showToast("Monedas actualizadas");
+    }
+
+    function agregarCategoria() {
+        const val = document.getElementById("nueva-cat").value.trim();
+        if (!val || state.categorias.includes(val)) return;
+        state.categorias.push(val);
+        document.getElementById("nueva-cat").value = "";
+        saveState();
+        renderAdminCatalogo();
+        showToast("Categoría agregada");
+    }
+
+    function agregarProducto() {
+        const nombre = document.getElementById("prod-nombre").value.trim();
+        const precio = Number(document.getElementById("prod-precio").value);
+        const cat = document.getElementById("prod-cat").value;
+        const img = document.getElementById("prod-img").value.trim();
+        const desc = document.getElementById("prod-desc").value.trim();
+        if (!nombre || !precio || !cat) return showToast("Completa nombre, precio y categoría");
+        state.productos.push({ id: Date.now(), nombre, precio, cat, img, desc, agotado: false });
+        document.getElementById("prod-nombre").value = "";
+        document.getElementById("prod-precio").value = "";
+        document.getElementById("prod-desc").value = "";
+        saveState();
+        renderAdminCatalogo();
+        showToast("Producto agregado");
+    }
+
+    function toggleAgotado(id) {
+        const p = state.productos.find(x => x.id === id);
+        if (p) p.agotado = !p.agotado;
+        saveState();
+        renderAdminCatalogo();
+    }
+
+    function eliminarProducto(id) {
+        state.productos = state.productos.filter(x => x.id !== id);
+        saveState();
+        renderAdminCatalogo();
+    }
+
+    function renderAdminCatalogo() {
+        document.getElementById("prod-cat").innerHTML = state.categorias.map(c => `<option value="${c}">${c}</option>`).join("");
+        document.getElementById("lista-productos-adm").innerHTML = state.productos.map(p => `
+            <div class="neu-inset list-item-row">
+                <div><strong>${p.nombre}</strong> (${p.cat}) · $${p.precio} USD</div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-neu" onclick="toggleAgotado(${p.id})">${p.agotado ? "Activar" : "Agotar"}</button>
+                    <button class="btn-danger" onclick="eliminarProducto(${p.id})">🗑️</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function agregarZonaEnvio() {
+        const zona = document.getElementById("env-zona").value.trim();
+        const precio = Number(document.getElementById("env-precio").value || 0);
+        if (!zona) return showToast("Escribe el municipio o zona");
+        state.envios.push({ id: Date.now(), zona, precio });
+        document.getElementById("env-zona").value = "";
+        document.getElementById("env-precio").value = "";
+        saveState();
+        renderAdminEnvios();
+        showToast("Zona agregada");
+    }
+
+    function eliminarZonaEnvio(id) {
+        state.envios = state.envios.filter(x => x.id !== id);
+        saveState();
+        renderAdminEnvios();
+    }
+
+    function renderAdminEnvios() {
+        document.getElementById("lista-envios-adm").innerHTML = state.envios.map(e => `
+            <div class="neu-inset list-item-row">
+                <div><strong>${e.zona}</strong> · $${Number(e.precio).toFixed(2)} USD</div>
+                <button class="btn-danger" onclick="eliminarZonaEnvio(${e.id})">🗑️</button>
+            </div>
+        `).join("");
+    }
+
+    function guardarExtra() {
+        state.config.envioActivo = document.getElementById("cfg-envio-activo").checked;
+        state.config.avisoActivo = document.getElementById("cfg-aviso-activo").checked;
+        state.config.avisoTexto = document.getElementById("cfg-aviso-texto").value.trim();
+        state.config.pagos = {
+            zelle: document.getElementById("pay-zelle").checked,
+            bizum: document.getElementById("pay-bizum").checked,
+            cash: document.getElementById("pay-cash").checked
+        };
+        saveState();
+        showToast("Guardado");
+    }
+
+    function renderAdminExtra() {
+        document.getElementById("lista-sugerencias-adm").innerHTML = state.resenas.length
+            ? state.resenas.map(r => `<div class="neu-inset list-item-row"><div><strong>${r.nombre}:</strong> ${r.comentario}</div></div>`).join("")
+            : `<div style="color:var(--text-muted); font-size:0.85rem;">Sin mensajes o reseñas aún.</div>`;
+    }
+
+    checkAdminUrl();
+    renderTienda();
 </script>
 </body>
 </html>
