@@ -7,19 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* --- PALETA 60% AMARILLO LACA / 30% NEGRO ÓNIX / 10% ROSA FUCSIA --- */
+        /* --- SISTEMA DE DISEÑO NEUMÓRFICO (SOFT UI) --- */
         :root {
-            --bg-main: #e6bd29;
-            --bg-card: #edd048;
-            --bg-inset: #d4ab1d;
-            --text-dark: #141212;
-            --text-muted: #2d2722;
-            --onix-surface: #141212;
-            --onix-soft: #221f1f;
-            --fucsia-accent: #ff2a95;
-            --fucsia-deep: #d91679;
-            --border-onix: #141212;
-            --border-fucsia: #ff2a95;
+            --bg-main: #e6ebf1;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-primary: #0066ff;
+            --blue-cyan: #00d2ff;
+            --shadow-dark: #c5d0e0;
+            --shadow-light: #ffffff;
         }
 
         * {
@@ -41,40 +37,37 @@
             margin: 0 auto;
         }
 
-        /* Superficies principales (60% Amarillo Laca con borde Negro Ónix) */
+        /* Elementos Neumórficos Base */
         .neu-box {
-            background: var(--bg-card);
-            border-radius: 22px;
-            border: 2px solid var(--border-onix);
-            box-shadow: 5px 5px 0px var(--onix-surface);
+            background: var(--bg-main);
+            border-radius: 24px;
+            box-shadow: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.6);
         }
 
         .neu-inset {
-            background: var(--bg-inset);
+            background: var(--bg-main);
             border-radius: 16px;
-            border: 1.5px solid var(--border-onix);
-            box-shadow: inset 2px 2px 0px rgba(20, 18, 18, 0.25);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.8);
         }
 
         input, textarea, select {
             width: 100%;
             padding: 12px 16px;
-            background: var(--onix-surface);
-            color: var(--bg-main);
+            background: var(--bg-main);
+            color: var(--text-dark);
             border-radius: 16px;
-            border: 2px solid var(--border-onix);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
             font-size: 0.92rem;
             outline: none;
-            transition: all 0.2s ease;
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: rgba(230, 189, 41, 0.65);
+            transition: all 0.3s ease;
         }
 
         input:focus, textarea:focus, select:focus {
-            border-color: var(--fucsia-accent);
-            box-shadow: 0 0 0 3px rgba(255, 42, 149, 0.35);
+            border-color: var(--blue-primary);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light), 0 0 10px rgba(0, 102, 255, 0.35);
         }
 
         button {
@@ -85,26 +78,24 @@
         }
 
         .btn-neu {
-            background: var(--onix-surface);
-            color: var(--bg-main);
+            background: var(--bg-main);
+            color: var(--text-dark);
             padding: 10px 16px;
             border-radius: 14px;
-            border: 2px solid var(--border-onix);
-            box-shadow: 3px 3px 0px rgba(255, 42, 149, 0.85);
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.6);
         }
 
         .btn-neu:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--fucsia-accent);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
         }
 
         .btn-blue {
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
+            background: linear-gradient(135deg, var(--blue-cyan) 0%, var(--blue-primary) 100%);
+            color: #ffffff;
             padding: 12px 18px;
             border-radius: 16px;
-            border: 2px solid var(--border-onix);
-            box-shadow: 4px 4px 0px var(--onix-surface);
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
             font-weight: 800;
             display: inline-block;
             text-align: center;
@@ -112,8 +103,7 @@
         }
 
         .btn-blue:hover {
-            background: var(--fucsia-deep);
-            color: #ffffff;
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light), 0 4px 15px rgba(0, 102, 255, 0.4);
         }
 
         .btn-cta-top {
@@ -133,17 +123,13 @@
             padding: 0 14px;
             width: auto;
             min-width: 110px;
-            background: var(--onix-surface);
-            color: var(--fucsia-accent);
-            font-weight: 800;
         }
 
         .btn-danger {
-            background: var(--onix-surface);
-            color: var(--fucsia-accent);
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
             padding: 10px 14px;
             border-radius: 12px;
-            border: 2px solid var(--border-fucsia);
         }
 
         .order-actions {
@@ -170,8 +156,7 @@
         .admin-cat-header {
             font-size: 0.95rem;
             font-weight: 800;
-            color: var(--fucsia-accent);
-            background: var(--onix-surface);
+            color: var(--blue-primary);
             padding: 8px 12px;
             margin-top: 8px;
             border-radius: 12px;
@@ -187,22 +172,19 @@
         .stat-card {
             padding: 18px;
             text-align: center;
-            background: var(--onix-surface);
-            color: var(--bg-main);
         }
 
         .stat-label {
             font-size: 0.8rem;
             font-weight: 700;
-            color: var(--bg-main);
-            opacity: 0.85;
+            color: var(--text-muted);
             margin-bottom: 6px;
         }
 
         .stat-value {
             font-size: 1.7rem;
             font-weight: 800;
-            color: var(--fucsia-accent);
+            color: var(--blue-primary);
         }
 
         .delivery-notice {
@@ -210,22 +192,18 @@
             margin-bottom: 14px;
             font-size: 0.86rem;
             font-weight: 700;
-            color: var(--bg-main);
-            background: var(--onix-surface);
+            color: var(--text-dark);
             text-align: center;
         }
 
-        /* Cabecera de Tienda (Superficie Negro Ónix) */
+        /* Cabecera de Tienda */
         .app-header {
-            background: var(--onix-surface);
-            color: var(--bg-main);
             padding: 14px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 16px;
             user-select: none;
-            box-shadow: 5px 5px 0px var(--fucsia-accent);
         }
 
         .logo-ring {
@@ -233,27 +211,13 @@
             height: 50px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid var(--fucsia-accent);
-            background: var(--bg-main);
+            border: 2px solid var(--blue-primary);
+            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            background: #ffffff;
         }
 
-        .pill-open {
-            background: var(--bg-main);
-            color: var(--onix-surface);
-            font-weight: 800;
-            font-size: 0.7rem;
-            padding: 4px 10px;
-            border-radius: 99px;
-        }
-
-        .pill-closed {
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
-            font-weight: 800;
-            font-size: 0.7rem;
-            padding: 4px 10px;
-            border-radius: 99px;
-        }
+        .pill-open { background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 800; font-size: 0.7rem; padding: 4px 10px; border-radius: 99px; }
+        .pill-closed { background: rgba(239, 68, 68, 0.15); color: #dc2626; font-weight: 800; font-size: 0.7rem; padding: 4px 10px; border-radius: 99px; }
 
         /* Barra superior con CTA alargado y selector de moneda */
         .search-bar-grid {
@@ -266,38 +230,27 @@
 
         /* Hero Banner */
         .hero-card {
-            border-radius: 24px;
+            border-radius: 28px;
             overflow: hidden;
             margin-bottom: 20px;
         }
-        .img-banner {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: block;
-            background: var(--onix-surface);
-            border-bottom: 2px solid var(--border-onix);
-        }
-        .hero-info {
-            padding: 20px 24px;
-            background: var(--bg-card);
-        }
+        .img-banner { width: 100%; height: 220px; object-fit: cover; display: block; background: #dbe3ee; }
+        .hero-info { padding: 20px 24px; }
 
-        /* Pestañas de Categorías */
+        /* Pestañas de Categorías pegajosas al hacer scroll */
         .tabs-container {
             position: sticky;
             top: 8px;
             z-index: 50;
-            background: var(--onix-surface);
+            background: var(--bg-main);
             border-radius: 20px;
-            border: 2px solid var(--border-onix);
             display: flex;
             gap: 10px;
             overflow-x: auto;
             scroll-behavior: smooth;
             padding: 10px 8px;
             margin-bottom: 16px;
-            box-shadow: 4px 4px 0px rgba(20, 18, 18, 0.35);
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
         }
         .tabs-container::-webkit-scrollbar {
             height: 4px;
@@ -306,15 +259,13 @@
             white-space: nowrap;
             padding: 9px 18px;
             border-radius: 99px;
-            background: var(--onix-soft);
-            color: var(--bg-main);
-            border: 1px solid rgba(230, 189, 41, 0.35);
+            background: var(--bg-main);
+            color: var(--text-muted);
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
         }
         .tab-btn.active {
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
-            border-color: var(--border-onix);
-            font-weight: 800;
+            color: var(--blue-primary);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
         }
 
         /* Secciones de Categoría y Grid de Productos */
@@ -327,8 +278,7 @@
             font-weight: 800;
             color: var(--text-dark);
             margin-bottom: 14px;
-            padding: 6px 12px;
-            border-left: 5px solid var(--fucsia-accent);
+            padding-left: 4px;
         }
         .products-grid {
             display: grid;
@@ -350,14 +300,14 @@
             position: absolute;
             top: 22px;
             right: 22px;
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
-            border: 1.5px solid var(--border-onix);
+            background: #dc2626;
+            color: #ffffff;
             font-size: 0.72rem;
             font-weight: 800;
             padding: 5px 11px;
             border-radius: 99px;
             letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.35);
             z-index: 2;
         }
         .btn-agotado-disabled {
@@ -367,31 +317,22 @@
             border-radius: 12px;
             font-size: 0.85rem;
             font-weight: 800;
-            color: var(--fucsia-accent);
-            background: var(--onix-surface);
+            color: #dc2626;
+            background: rgba(239, 68, 68, 0.12);
             cursor: not-allowed;
         }
         .img-card {
             width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
-            border-radius: 16px;
+            border-radius: 18px;
             margin-bottom: 10px;
-            border: 2px solid var(--border-onix);
-            background: var(--onix-soft);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            background: #dbe3ee;
         }
-        .prod-title { font-weight: 800; font-size: 0.98rem; color: var(--text-dark); }
+        .prod-title { font-weight: 700; font-size: 0.98rem; }
         .prod-desc { font-size: 0.8rem; color: var(--text-muted); margin: 4px 0 10px 0; }
-        .prod-price {
-            font-weight: 800;
-            font-size: 1.05rem;
-            color: var(--fucsia-accent);
-            background: var(--onix-surface);
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-        }
+        .prod-price { font-weight: 800; font-size: 1.05rem; color: var(--blue-primary); margin-bottom: 10px; }
 
         .qty-controls {
             display: grid;
@@ -402,8 +343,7 @@
         .qty-box {
             text-align: center;
             font-weight: 800;
-            color: var(--fucsia-accent);
-            background: var(--onix-surface);
+            color: var(--blue-primary);
             padding: 8px 0;
             border-radius: 12px;
         }
@@ -424,21 +364,16 @@
             max-width: 600px;
             padding: 12px 20px;
             border-radius: 22px;
-            background: var(--onix-surface);
-            color: var(--bg-main);
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 999;
-            box-shadow: 5px 5px 0px var(--fucsia-accent);
         }
 
-        /* Pie de página */
+        /* Pie de página: Métodos de Pago, Contacto, Redes y Legal */
         .store-footer {
             margin-top: 32px;
             padding: 24px 20px;
-            background: var(--onix-surface);
-            color: var(--bg-main);
         }
         .footer-top-row {
             display: flex;
@@ -455,8 +390,8 @@
         }
         .footer-title {
             font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--bg-main);
+            font-weight: 700;
+            color: var(--text-dark);
             margin-bottom: 14px;
         }
         .payment-badges {
@@ -476,31 +411,34 @@
             gap: 6px;
             font-weight: 800;
             font-size: 0.94rem;
-            border: 1.5px solid var(--bg-main);
+            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             user-select: none;
         }
         .pay-zelle {
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
+            background: #6d1ed4;
+            color: #ffffff;
+            letter-spacing: -0.3px;
         }
         .pay-bizum {
-            background: var(--bg-main);
-            color: var(--onix-surface);
+            background: #ffffff;
+            color: #05c3dd;
+            letter-spacing: -0.3px;
         }
         .pay-cash {
-            background: var(--onix-soft);
-            color: var(--fucsia-accent);
+            background: #00d64f;
+            color: #ffffff;
         }
         .contact-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
             font-size: 0.86rem;
-            color: var(--bg-main);
+            color: var(--text-dark);
             margin-bottom: 14px;
         }
         .contact-item a {
-            color: var(--fucsia-accent);
+            color: var(--blue-primary);
             text-decoration: none;
             font-weight: 700;
         }
@@ -517,25 +455,25 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: var(--fucsia-accent);
-            color: var(--onix-surface);
-            border: 1.5px solid var(--bg-main);
+            background: var(--bg-main);
+            color: var(--text-dark);
+            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             text-decoration: none;
             font-weight: 800;
             font-size: 0.9rem;
         }
         .social-btn:active {
-            transform: translate(1px, 1px);
+            box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
         }
         .footer-divider {
             border: 0;
-            border-top: 1px solid rgba(230, 189, 41, 0.35);
+            border-top: 1px solid var(--shadow-dark);
             margin: 22px 0 16px 0;
         }
         .footer-legal {
             font-size: 0.78rem;
-            color: var(--bg-main);
-            opacity: 0.85;
+            color: var(--text-muted);
             line-height: 1.6;
             text-align: center;
         }
@@ -546,7 +484,6 @@
             justify-content: center;
             gap: 10px;
             font-size: 0.76rem;
-            color: var(--fucsia-accent);
         }
 
         /* Checkout & Modals */
@@ -555,7 +492,7 @@
             margin-bottom: 20px;
         }
         .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -579,11 +516,9 @@
             right: 20px;
             padding: 12px 20px;
             border-radius: 16px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.88rem;
-            background: var(--onix-surface);
-            color: var(--fucsia-accent);
-            border: 2px solid var(--fucsia-accent);
+            color: var(--blue-primary);
             z-index: 9999;
             opacity: 0;
             pointer-events: none;
@@ -622,9 +557,9 @@
                 <div>
                     <div>
                         <span id="hdr-estado" class="pill-open">ABIERTO</span>
-                        <span id="hdr-horario" style="color: var(--bg-main); opacity: 0.85; font-size: 0.75rem; font-weight: 700; margin-left: 6px;"></span>
+                        <span id="hdr-horario" style="color: var(--text-muted); font-size: 0.75rem; font-weight: 700; margin-left: 6px;"></span>
                     </div>
-                    <div id="hdr-nombre" style="font-weight: 800; font-size: 1.15rem; margin-top: 4px; color: var(--bg-main);"></div>
+                    <div id="hdr-nombre" style="font-weight: 800; font-size: 1.15rem; margin-top: 4px;"></div>
                 </div>
             </div>
         </div>
@@ -647,10 +582,10 @@
                 <select id="chk-municipio" onchange="actualizarTotalesCheckout()"></select>
             </div>
 
-            <div class="neu-inset" style="padding: 14px 16px; margin-bottom: 16px; background: var(--onix-surface); color: var(--bg-main);">
-                <div id="chk-subtotal" style="font-size:0.85rem; opacity:0.85; font-weight:700;">Subtotal: $0.00</div>
-                <div id="chk-envio" style="font-size:0.85rem; color:var(--bg-main); font-weight:700;">Envío: $0.00</div>
-                <div id="chk-total" style="font-size:1.3rem; font-weight:800; color:var(--fucsia-accent); margin-top:6px;">Total a pagar: $0.00</div>
+            <div class="neu-inset" style="padding: 14px 16px; margin-bottom: 16px;">
+                <div id="chk-subtotal" style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Subtotal: $0.00</div>
+                <div id="chk-envio" style="font-size:0.85rem; color:#059669; font-weight:700;">Envío: $0.00</div>
+                <div id="chk-total" style="font-size:1.3rem; font-weight:800; color:var(--blue-primary); margin-top:6px;">Total a pagar: $0.00</div>
             </div>
 
             <div class="form-group">
@@ -786,8 +721,8 @@
         <!-- Barra Flotante del Carrito -->
         <div id="floating-cart" class="neu-box floating-total-bar hidden">
             <div style="display: flex; align-items: center; gap: 10px;">
-                <span id="cart-badge" style="background: var(--fucsia-accent); color: var(--onix-surface); font-weight: 800; padding: 5px 12px; border-radius: 99px;">0</span>
-                <span id="cart-total-txt" style="font-weight: 800; color: var(--fucsia-accent); font-size: 1.05rem;">$0.00</span>
+                <span id="cart-badge" style="background: var(--blue-primary); color: #fff; font-weight: 800; padding: 5px 12px; border-radius: 99px;">0</span>
+                <span id="cart-total-txt" style="font-weight: 800; color: var(--blue-primary); font-size: 1.05rem;">$0.00</span>
             </div>
             <div style="display: flex; gap: 8px;">
                 <button class="btn-danger" onclick="vaciarCarrito()">🗑️</button>
@@ -841,7 +776,7 @@
 
         <!-- Dashboard de Gestión -->
         <div id="admin-dashboard" class="hidden">
-            <div class="neu-box section-panel" style="display: flex; justify-content: space-between; align-items: center; background: var(--onix-surface); color: var(--bg-main);">
+            <div class="neu-box section-panel" style="display: flex; justify-content: space-between; align-items: center;">
                 <h3 id="adm-titulo-tienda">Gestionando: Tienda</h3>
                 <button class="btn-danger" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
             </div>
@@ -891,9 +826,9 @@
 
                 <button class="btn-blue" style="width: 100%;" onclick="guardarConfiguracion()">💾 Guardar Configuración</button>
 
-                <hr style="margin: 24px 0; border: 0; border-top: 2px solid var(--border-onix);">
+                <hr style="margin: 24px 0; border: 0; border-top: 1px solid var(--shadow-dark);">
                 <div id="confirm-delete-box" class="hidden" style="margin-bottom: 12px;">
-                    <p style="color: var(--fucsia-deep); font-weight: 800; font-size: 0.85rem; margin-bottom: 8px;">⚠️ ¿Confirmas que deseas borrar permanentemente esta tienda y todos sus datos?</p>
+                    <p style="color: #dc2626; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">⚠️ ¿Confirmas que deseas borrar permanentemente esta tienda y todos sus datos?</p>
                     <div class="grid-2">
                         <button class="btn-danger" onclick="ejecutarEliminacionTienda()">Sí, eliminar ahora</button>
                         <button class="btn-neu" onclick="cancelarEliminacionTienda()">Cancelar</button>
@@ -1150,7 +1085,7 @@
         const cfg = tienda.config;
 
         document.title = cfg.nombre || "Tienda Online";
-        document.getElementById("hdr-logo").src = cfg.logo || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23e6bd29' width='100' height='100'/><text x='50' y='58' font-size='40' text-anchor='middle'>🛍️</text></svg>";
+        document.getElementById("hdr-logo").src = cfg.logo || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23e6ebf1' width='100' height='100'/><text x='50' y='58' font-size='40' text-anchor='middle'>🛍️</text></svg>";
         document.getElementById("hdr-nombre").textContent = cfg.nombre;
         document.getElementById("hdr-horario").textContent = cfg.horario ? `• ${cfg.horario}` : "";
         const pill = document.getElementById("hdr-estado");
@@ -1279,7 +1214,7 @@
         if (agotado) {
             btnHtml = `<div class="btn-agotado-disabled">🚫 Agotado</div>`;
         } else if (cant === 0) {
-            btnHtml = `<button class="btn-neu" style="width:100%;" onclick="modificarCarrito('${safeName}', 1)">🛍️ Agregar</button>`;
+            btnHtml = `<button class="btn-neu" style="width:100%; color:var(--blue-primary);" onclick="modificarCarrito('${safeName}', 1)">🛍️ Agregar</button>`;
         } else {
             btnHtml = `<div class="qty-controls">
                 <button class="btn-neu" onclick="modificarCarrito('${safeName}', -1)">➖</button>
@@ -1289,7 +1224,7 @@
         }
 
         const badgeAgotadoHtml = agotado ? `<span class="badge-agotado">AGOTADO</span>` : "";
-        const imgSrc = p.img || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23141212' width='100' height='100'/><text x='50' y='56' font-size='30' text-anchor='middle'>📦</text></svg>";
+        const imgSrc = p.img || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23dbe3ee' width='100' height='100'/><text x='50' y='56' font-size='30' text-anchor='middle'>📦</text></svg>";
 
         return `
             <div class="neu-box product-card ${agotado ? 'is-agotado' : ''}">
@@ -1499,7 +1434,7 @@
             const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg.join("\n"))}`;
             cont.innerHTML = `<a href="${url}" target="_blank" class="btn-blue" style="width:100%;">📲 Enviar Pedido por WhatsApp (${formatearPrecio(totalUsd)})</a>`;
         } else {
-            cont.innerHTML = `<div class="neu-inset" style="text-align:center; padding:12px; background:var(--onix-surface); color:var(--bg-main); font-weight:700;">🔒 Selecciona tu municipio, nombre, teléfono y dirección para enviar el pedido</div>`;
+            cont.innerHTML = `<div class="neu-inset" style="text-align:center; padding:12px; color:var(--text-muted); font-weight:700;">🔒 Selecciona tu municipio, nombre, teléfono y dirección para enviar el pedido</div>`;
         }
     }
 
@@ -2016,9 +1951,9 @@
                 </div>
             `;
         }
-        const etiquetaAgotado = p.agotado ? ` <span style="color:var(--fucsia-deep); font-weight:800; font-size:0.78rem;">(AGOTADO)</span>` : "";
+        const etiquetaAgotado = p.agotado ? ` <span style="color:#dc2626; font-weight:800; font-size:0.78rem;">(AGOTADO)</span>` : "";
         return `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-onix);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
                 <span><strong>${p.nombre}</strong> - $${p.precio_usd.toFixed(2)} (${p.cat})${etiquetaAgotado}</span>
                 <div class="order-actions">
                     <button class="btn-neu btn-order" onclick="iniciarEditarProducto(${i})">✏️</button>
@@ -2051,7 +1986,7 @@
                 `;
             }
             return `
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-onix);">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
                     <span>• <strong>${m}</strong> ($${p.toFixed(2)} USD)</span>
                     <div class="order-actions">
                         <button class="btn-neu btn-order" onclick="iniciarEditarMunicipio('${safeMJs}')">✏️</button>
@@ -2063,7 +1998,7 @@
 
         const cats = t.config.categorias || [];
         document.getElementById("lista-categorias").innerHTML = cats.map((c, i) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-onix);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
                 <span>• <strong>${c}</strong></span>
                 <div class="order-actions">
                     <button class="btn-neu btn-order" onclick="moverCategoria(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
