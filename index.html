@@ -65,6 +65,12 @@
             transition: all 0.3s ease;
         }
 
+        input[type="checkbox"] {
+            width: auto;
+            box-shadow: none;
+            padding: 0;
+        }
+
         input:focus, textarea:focus, select:focus {
             border-color: var(--blue-primary);
             box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light), 0 0 10px rgba(0, 102, 255, 0.35);
@@ -196,6 +202,44 @@
             text-align: center;
         }
 
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .filter-chip {
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            background: var(--bg-main);
+            color: var(--text-muted);
+            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+        }
+
+        .filter-chip.active {
+            color: var(--blue-primary);
+            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .status-activo {
+            background: rgba(16, 185, 129, 0.15);
+            color: #059669;
+        }
+
+        .status-inactivo {
+            background: rgba(100, 116, 139, 0.18);
+            color: #475569;
+        }
+
         /* Cabecera de Tienda */
         .app-header {
             padding: 14px 20px;
@@ -237,7 +281,7 @@
         .img-banner { width: 100%; height: 220px; object-fit: cover; display: block; background: #dbe3ee; }
         .hero-info { padding: 20px 24px; }
 
-        /* Pestañas de Categorías pegajosas al hacer scroll */
+        /* Pestañas pegajosas al hacer scroll */
         .tabs-container {
             position: sticky;
             top: 8px;
@@ -578,14 +622,29 @@
             </div>
 
             <div class="form-group">
+                <label>Modalidad de Entrega</label>
+                <select id="chk-modalidad" onchange="cambiarModalidadCheckout()"></select>
+            </div>
+
+            <div id="chk-bloque-domicilio" class="form-group">
                 <label>Selecciona tu Municipio / Zona de Entrega *</label>
                 <select id="chk-municipio" onchange="actualizarTotalesCheckout()"></select>
+            </div>
+
+            <div id="chk-bloque-recogida" class="neu-inset hidden" style="padding: 12px 16px; margin-bottom: 14px; font-size: 0.85rem;">
+                <strong>🏪 Recogida en local:</strong>
+                <div id="chk-recogida-instrucciones" style="margin-top: 4px; color: var(--text-muted);"></div>
             </div>
 
             <div class="neu-inset" style="padding: 14px 16px; margin-bottom: 16px;">
                 <div id="chk-subtotal" style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Subtotal: $0.00</div>
                 <div id="chk-envio" style="font-size:0.85rem; color:#059669; font-weight:700;">Envío: $0.00</div>
                 <div id="chk-total" style="font-size:1.3rem; font-weight:800; color:var(--blue-primary); margin-top:6px;">Total a pagar: $0.00</div>
+            </div>
+
+            <div id="chk-bloque-sugerencias" class="neu-inset hidden" style="padding: 14px 16px; margin-bottom: 16px;">
+                <div style="font-size:0.86rem; font-weight:800; margin-bottom:8px;">✨ Sugerencias para tu pedido</div>
+                <div id="chk-lista-sugerencias"></div>
             </div>
 
             <div class="form-group">
@@ -596,30 +655,36 @@
                 <label>Número de teléfono *</label>
                 <input type="text" id="cli-telefono" placeholder="Ej: +53 51234567" oninput="validarCheckout()">
             </div>
-            <div class="grid-3 form-group">
-                <div>
-                    <label>Calle *</label>
-                    <input type="text" id="cli-calle" placeholder="Ej: Calle Real" oninput="validarCheckout()">
+            <div id="chk-campos-direccion">
+                <div class="grid-3 form-group">
+                    <div>
+                        <label>Calle *</label>
+                        <input type="text" id="cli-calle" placeholder="Ej: Calle Real" oninput="validarCheckout()">
+                    </div>
+                    <div>
+                        <label>Entre calles *</label>
+                        <input type="text" id="cli-entre" placeholder="Ej: Martí y Maceo" oninput="validarCheckout()">
+                    </div>
+                    <div>
+                        <label>Número de casa *</label>
+                        <input type="text" id="cli-numero" placeholder="Ej: #123" oninput="validarCheckout()">
+                    </div>
                 </div>
-                <div>
-                    <label>Entre calles *</label>
-                    <input type="text" id="cli-entre" placeholder="Ej: Martí y Maceo" oninput="validarCheckout()">
-                </div>
-                <div>
-                    <label>Número de casa *</label>
-                    <input type="text" id="cli-numero" placeholder="Ej: #123" oninput="validarCheckout()">
+                <div class="form-group">
+                    <label>Reparto / Referencia (opcional)</label>
+                    <input type="text" id="cli-reparto" placeholder="Ej: Cerca del parque..." oninput="validarCheckout()">
                 </div>
             </div>
             <div class="form-group">
-                <label>Reparto / Referencia (opcional)</label>
-                <input type="text" id="cli-reparto" placeholder="Ej: Cerca del parque..." oninput="validarCheckout()">
+                <label>Cupón de descuento (opcional)</label>
+                <input type="text" id="cli-cupon" placeholder="Código de cupón" oninput="actualizarTotalesCheckout()">
             </div>
             <div class="form-group">
                 <label>Nota adicional (opcional)</label>
                 <input type="text" id="cli-nota" placeholder="Instrucciones extra..." oninput="validarCheckout()">
             </div>
 
-            <div class="neu-inset delivery-notice">
+            <div id="chk-aviso-entrega" class="neu-inset delivery-notice">
                 Tiempo estimado de entrega: entre 12 y 24 horas en tu domicilio. Recibes el pedido y luego Pagas.
             </div>
 
@@ -782,16 +847,51 @@
             </div>
 
             <div class="tabs-container" style="position: static; box-shadow: none;">
-                <button class="tab-btn active" onclick="switchAdminTab('config', this)">🏪 Configuración</button>
-                <button class="tab-btn" onclick="switchAdminTab('envios', this)">🛵 Envíos</button>
+                <button class="tab-btn active" onclick="switchAdminTab('resumen', this)">📊 Resumen</button>
+                <button class="tab-btn" onclick="switchAdminTab('config', this)">🏪 Datos del negocio</button>
+                <button class="tab-btn" onclick="switchAdminTab('monedas', this)">💱 Monedas</button>
                 <button class="tab-btn" onclick="switchAdminTab('categorias', this)">📂 Categorías</button>
                 <button class="tab-btn" onclick="switchAdminTab('productos', this)">➕ Productos</button>
+                <button class="tab-btn" onclick="switchAdminTab('enlaces', this)">🔗 Enlaces</button>
+                <button class="tab-btn" onclick="switchAdminTab('cupones', this)">🎟️ Cupones</button>
+                <button class="tab-btn" onclick="switchAdminTab('vendedores', this)">🤝 Vendedores</button>
+                <button class="tab-btn" onclick="switchAdminTab('envios', this)">🛵 Entregas y recogida</button>
+                <button class="tab-btn" onclick="switchAdminTab('sugerencias', this)">✨ Sugerencias</button>
+                <button class="tab-btn" onclick="switchAdminTab('promo', this)">🎁 Crédito promocional</button>
+                <button class="tab-btn" onclick="switchAdminTab('metodos', this)">💳 Métodos</button>
                 <button class="tab-btn" onclick="switchAdminTab('visitas', this)">👥 Visitas</button>
             </div>
 
-            <!-- Tab 1: Configuración -->
-            <div id="adm-tab-config" class="neu-box section-panel">
-                <div class="form-group"><label>Nombre de la tienda</label><input type="text" id="cfg-nombre"></div>
+            <!-- Tab 0: Resumen -->
+            <div id="adm-tab-resumen" class="neu-box section-panel">
+                <h4>Resumen del negocio</h4>
+                <div class="stats-grid">
+                    <div class="neu-inset stat-card">
+                        <div class="stat-label">Estado</div>
+                        <div id="res-estado" class="stat-value">ABIERTO</div>
+                    </div>
+                    <div class="neu-inset stat-card">
+                        <div class="stat-label">Productos</div>
+                        <div id="res-productos" class="stat-value">0</div>
+                    </div>
+                    <div class="neu-inset stat-card">
+                        <div class="stat-label">Categorías</div>
+                        <div id="res-categorias" class="stat-value">0</div>
+                    </div>
+                    <div class="neu-inset stat-card">
+                        <div class="stat-label">Zonas de entrega</div>
+                        <div id="res-zonas" class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 22px; margin-bottom: 10px;">Zonas de entrega</h4>
+                <div id="res-lista-zonas"></div>
+            </div>
+
+            <!-- Tab 1: Datos del negocio (Identidad + Flujo de efectivo + Config tienda) -->
+            <div id="adm-tab-config" class="neu-box section-panel hidden">
+                <h4>Datos del negocio</h4>
+                <div class="form-group" style="margin-top: 10px;"><label>Identidad / Nombre de la tienda</label><input type="text" id="cfg-nombre"></div>
                 <div class="form-group"><label>Descripción</label><textarea id="cfg-desc" rows="2"></textarea></div>
                 <div class="grid-2 form-group">
                     <div><label>PIN de seguridad</label><input type="password" id="cfg-pin"></div>
@@ -806,16 +906,30 @@
                 </div>
                 <div class="form-group"><label>Ubicación</label><input type="text" id="cfg-ubicacion"></div>
 
-                <h4 style="margin: 16px 0 10px 0;">💱 Monedas y Tasas (Base: 1 USD)</h4>
+                <h4 style="margin: 18px 0 10px 0;">💵 Configuración de flujo de efectivo</h4>
                 <div class="grid-3 form-group">
-                    <div><label><input type="checkbox" id="cfg-usd" style="width:auto;"> Activar USD</label></div>
                     <div>
-                        <label><input type="checkbox" id="cfg-cup" style="width:auto;"> Activar CUP</label>
-                        <input type="number" id="cfg-tasa-cup" placeholder="Tasa CUP" value="320">
+                        <label>Efectivo</label>
+                        <select id="flujo-efectivo">
+                            <option value="Efectivo - USD">Efectivo - USD</option>
+                            <option value="Efectivo - CUP">Efectivo - CUP</option>
+                            <option value="Efectivo - EUR">Efectivo - EUR</option>
+                        </select>
                     </div>
                     <div>
-                        <label><input type="checkbox" id="cfg-eur" style="width:auto;"> Activar EURO</label>
-                        <input type="number" id="cfg-tasa-eur" step="0.01" placeholder="Tasa EUR" value="0.92">
+                        <label>Zelle</label>
+                        <select id="flujo-zelle">
+                            <option value="Zelle - USD">Zelle - USD</option>
+                            <option value="Desactivado">Desactivado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Bizum</label>
+                        <select id="flujo-bizum">
+                            <option value="Bizum - EUR">Bizum - EUR</option>
+                            <option value="Bizum - USD">Bizum - USD</option>
+                            <option value="Desactivado">Desactivado</option>
+                        </select>
                     </div>
                 </div>
 
@@ -837,21 +951,38 @@
                 <button id="btn-pre-delete" class="btn-danger" style="width: 100%;" onclick="solicitarEliminacionTienda()">🗑️ Eliminar Definitivamente esta Tienda</button>
             </div>
 
-            <!-- Tab 2: Municipios y Envíos -->
-            <div id="adm-tab-envios" class="neu-box section-panel hidden">
-                <h4>Agregar Zona / Municipio de Entrega</h4>
-                <div class="grid-2 form-group" style="margin-top: 10px;">
-                    <input type="text" id="muni-nombre" placeholder="Nombre del Municipio">
-                    <input type="number" id="muni-precio" step="0.5" placeholder="Costo Envío (USD)">
+            <!-- Tab 2: Monedas -->
+            <div id="adm-tab-monedas" class="neu-box section-panel hidden">
+                <h4>Monedas y tasas de cambio (Base: 1 USD)</h4>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label>Moneda principal</label>
+                    <select id="cfg-moneda-principal">
+                        <option value="USD">USD</option>
+                        <option value="CUP">CUP</option>
+                        <option value="EURO">EURO</option>
+                    </select>
                 </div>
-                <button class="btn-blue" style="width: 100%;" onclick="agregarMunicipio()">➕ Agregar Municipio</button>
-                <div id="lista-municipios" style="margin-top: 18px;"></div>
+                <div class="grid-3 form-group">
+                    <div><label><input type="checkbox" id="cfg-usd"> Activar USD</label></div>
+                    <div>
+                        <label><input type="checkbox" id="cfg-cup"> Activar CUP</label>
+                        <input type="number" id="cfg-tasa-cup" placeholder="Tasa CUP" value="320">
+                    </div>
+                    <div>
+                        <label><input type="checkbox" id="cfg-eur"> Activar EURO</label>
+                        <input type="number" id="cfg-tasa-eur" step="0.01" placeholder="Tasa EUR" value="0.92">
+                    </div>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="guardarMonedas()">💾 Guardar Monedas y Tasas</button>
             </div>
 
             <!-- Tab 3: Categorías -->
             <div id="adm-tab-categorias" class="neu-box section-panel hidden">
-                <h4>Agregar Categoría</h4>
+                <h4>Categorías</h4>
                 <div class="form-group" style="margin-top: 10px;">
+                    <input type="text" id="cat-buscar" placeholder="Buscar categoría..." oninput="renderizarListasAdmin()">
+                </div>
+                <div class="form-group">
                     <input type="text" id="cat-nombre" placeholder="Ej: Bebidas, Ropa, Electrónica...">
                 </div>
                 <button class="btn-blue" style="width: 100%;" onclick="agregarCategoria()">➕ Agregar Categoría</button>
@@ -870,11 +1001,155 @@
                 <div class="form-group"><label>Foto del producto</label><input type="file" id="prod-foto" accept="image/*" onchange="procesarImagen(this, 'producto')"></div>
                 <button class="btn-blue" style="width: 100%;" onclick="publicarProducto()">Publicar Producto</button>
 
-                <h4 style="margin: 24px 0 12px 0;">Productos Publicados</h4>
+                <h4 style="margin: 24px 0 10px 0;">Productos Publicados</h4>
+                <div class="form-group">
+                    <input type="text" id="prod-buscar" placeholder="Buscar producto por nombre o categoría..." oninput="renderizarListasAdmin()">
+                </div>
                 <div id="lista-productos-admin"></div>
             </div>
 
-            <!-- Tab 5: Visitas -->
+            <!-- Tab 5: Enlaces -->
+            <div id="adm-tab-enlaces" class="neu-box section-panel hidden">
+                <h4>Enlaces</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <input type="text" id="enl-buscar" placeholder="Buscar enlace..." oninput="renderizarSeccionesExtra()">
+                </div>
+                <div class="grid-2 form-group">
+                    <input type="text" id="enl-titulo" placeholder="Título del enlace (Ej: Catálogo directo)">
+                    <input type="text" id="enl-url" placeholder="URL o referencia (Ej: https://...)">
+                </div>
+                <div class="filter-row" id="enl-filtros">
+                    <button type="button" class="filter-chip active" data-filtro="todos" onclick="setFiltroExtra('enlaces', 'todos', this)">Todos</button>
+                    <button type="button" class="filter-chip" data-filtro="activo" onclick="setFiltroExtra('enlaces', 'activo', this)">Activos</button>
+                    <button type="button" class="filter-chip" data-filtro="inactivo" onclick="setFiltroExtra('enlaces', 'inactivo', this)">Inactivos</button>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarEnlace()">➕ Crear Enlace</button>
+                <div id="lista-enlaces" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 6: Cupones -->
+            <div id="adm-tab-cupones" class="neu-box section-panel hidden">
+                <h4>Cupones</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <input type="text" id="cup-buscar" placeholder="Buscar cupón..." oninput="renderizarSeccionesExtra()">
+                </div>
+                <div class="grid-2 form-group">
+                    <input type="text" id="cup-codigo" placeholder="Código (Ej: PROMO10)">
+                    <input type="number" id="cup-descuento" step="0.5" placeholder="Descuento USD (Ej: 5)">
+                </div>
+                <div class="filter-row" id="cup-filtros">
+                    <button type="button" class="filter-chip active" data-filtro="todos" onclick="setFiltroExtra('cupones', 'todos', this)">Todos</button>
+                    <button type="button" class="filter-chip" data-filtro="activo" onclick="setFiltroExtra('cupones', 'activo', this)">Activos</button>
+                    <button type="button" class="filter-chip" data-filtro="inactivo" onclick="setFiltroExtra('cupones', 'inactivo', this)">Inactivos</button>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarCupon()">➕ Crear Cupón</button>
+                <div id="lista-cupones" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 7: Vendedores -->
+            <div id="adm-tab-vendedores" class="neu-box section-panel hidden">
+                <h4>Vendedores</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <input type="text" id="vend-buscar" placeholder="Buscar vendedor..." oninput="renderizarSeccionesExtra()">
+                </div>
+                <div class="grid-2 form-group">
+                    <input type="text" id="vend-nombre" placeholder="Nombre del vendedor">
+                    <input type="text" id="vend-contacto" placeholder="Teléfono o referencia">
+                </div>
+                <div class="filter-row" id="vend-filtros">
+                    <button type="button" class="filter-chip active" data-filtro="todos" onclick="setFiltroExtra('vendedores', 'todos', this)">Todos</button>
+                    <button type="button" class="filter-chip" data-filtro="activo" onclick="setFiltroExtra('vendedores', 'activo', this)">Activos</button>
+                    <button type="button" class="filter-chip" data-filtro="inactivo" onclick="setFiltroExtra('vendedores', 'inactivo', this)">Inactivos</button>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarVendedor()">➕ Crear Vendedor</button>
+                <div id="lista-vendedores" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 8: Entregas a domicilio y Recogida en local -->
+            <div id="adm-tab-envios" class="neu-box section-panel hidden">
+                <h4>Entregas a domicilio</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label><input type="checkbox" id="del-domicilio-activo"> Activar entregas a domicilio</label>
+                </div>
+                <div class="form-group">
+                    <label>Tiempo estimado de entrega</label>
+                    <input type="text" id="del-tiempo" placeholder="Ej: entre 12 y 24 horas en tu domicilio">
+                </div>
+
+                <h4 style="margin-top: 18px;">Recogida en local</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label><input type="checkbox" id="del-recogida-activo"> Activar recogida en local</label>
+                </div>
+                <div class="form-group">
+                    <label>Instrucciones de recogida</label>
+                    <textarea id="del-recogida-instrucciones" rows="2" placeholder="Ej: Retirar en el local en horario de atención..."></textarea>
+                </div>
+                <button class="btn-blue" style="width: 100%; margin-bottom: 20px;" onclick="guardarEntregaYRecogida()">💾 Guardar Entregas y Recogida</button>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--shadow-dark);">
+
+                <h4>Agregar Zona / Municipio de Entrega</h4>
+                <div class="grid-2 form-group" style="margin-top: 10px;">
+                    <input type="text" id="muni-nombre" placeholder="Nombre del Municipio">
+                    <input type="number" id="muni-precio" step="0.5" placeholder="Costo Envío (USD)">
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarMunicipio()">➕ Agregar Municipio</button>
+                <div id="lista-municipios" style="margin-top: 18px;"></div>
+            </div>
+
+            <!-- Tab 9: Sugerencias -->
+            <div id="adm-tab-sugerencias" class="neu-box section-panel hidden">
+                <h4>Sugerencias</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label><input type="checkbox" id="sug-activo"> Activar sugerencias en el checkout</label>
+                </div>
+                <div class="grid-3 form-group">
+                    <input type="text" id="sug-titulo" placeholder="Título de sugerencia (Ej: Bolsa extra)">
+                    <input type="number" id="sug-costo" step="0.5" placeholder="Costo adicional USD (0 si gratis)">
+                    <label style="display:flex; align-items:center; gap:6px; margin-top:8px;"><input type="checkbox" id="sug-tiene-costo"> Con costo adicional</label>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarSugerencia()">➕ Guardar Sugerencia</button>
+                <div id="lista-sugerencias" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 10: Crédito promocional -->
+            <div id="adm-tab-promo" class="neu-box section-panel hidden">
+                <h4>Crédito promocional</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label><input type="checkbox" id="promo-activo"> Activar crédito promocional</label>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="promo-desc" rows="2" placeholder="Describe cómo funciona el crédito promocional..."></textarea>
+                </div>
+                <div class="grid-2 form-group">
+                    <input type="text" id="promo-nivel-nombre" placeholder="Nombre del nivel (Ej: Nivel 1)">
+                    <input type="number" id="promo-nivel-monto" step="0.5" placeholder="Monto (USD)">
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarNivelPromo()">➕ Guardar / Agregar Nivel</button>
+                <div id="lista-niveles-promo" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 11: Métodos -->
+            <div id="adm-tab-metodos" class="neu-box section-panel hidden">
+                <h4>Métodos</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <input type="text" id="met-buscar" placeholder="Buscar método..." oninput="renderizarSeccionesExtra()">
+                </div>
+                <div class="grid-2 form-group">
+                    <input type="text" id="met-nombre" placeholder="Nombre del método (Ej: Zelle, Efectivo)">
+                    <input type="text" id="met-detalle" placeholder="Detalle o referencia">
+                </div>
+                <div class="filter-row" id="met-filtros">
+                    <button type="button" class="filter-chip active" data-filtro="todos" onclick="setFiltroExtra('metodos', 'todos', this)">Todos</button>
+                    <button type="button" class="filter-chip" data-filtro="activo" onclick="setFiltroExtra('metodos', 'activo', this)">Activos</button>
+                    <button type="button" class="filter-chip" data-filtro="inactivo" onclick="setFiltroExtra('metodos', 'inactivo', this)">Inactivos</button>
+                </div>
+                <button class="btn-blue" style="width: 100%;" onclick="agregarMetodo()">➕ Crear Método</button>
+                <div id="lista-metodos" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Tab 12: Visitas -->
             <div id="adm-tab-visitas" class="neu-box section-panel hidden">
                 <h4>👥 Usuarios que entran en la página</h4>
                 <div class="stats-grid">
@@ -904,6 +1179,7 @@
     let db = {};
     let tiendaActualKey = null;
     let carrito = {};
+    let sugerenciasSeleccionadas = {};
     let monedaVista = "USD";
     let categoriaActiva = null;
     let viendoResenas = false;
@@ -913,12 +1189,43 @@
     let editandoMunicipioNombre = null;
     let visitasPendientesGuardar = false;
     let guardandoEnNube = false;
+    let filtrosExtra = { enlaces: "todos", cupones: "todos", vendedores: "todos", metodos: "todos" };
 
     function mostrarNotificacion(texto) {
         const toast = document.getElementById("toast");
         toast.textContent = texto;
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function asegurarEstructuraAjustes(tienda) {
+        if (!tienda || !tienda.config) return;
+        const c = tienda.config;
+        c.moneda_principal = c.moneda_principal || "USD";
+        c.flujo_efectivo = c.flujo_efectivo || {
+            efectivo: "Efectivo - USD",
+            zelle: "Zelle - USD",
+            bizum: "Bizum - EUR"
+        };
+        c.entrega_config = c.entrega_config || {
+            domicilio_activo: true,
+            recogida_activa: false,
+            tiempo_estimado: "entre 12 y 24 horas en tu domicilio",
+            instrucciones_recogida: ""
+        };
+        c.sugerencias_config = c.sugerencias_config || {
+            activo: false,
+            items: []
+        };
+        c.promo_credito = c.promo_credito || {
+            activo: false,
+            descripcion: "",
+            niveles: []
+        };
+        c.enlaces = Array.isArray(c.enlaces) ? c.enlaces : [];
+        c.cupones = Array.isArray(c.cupones) ? c.cupones : [];
+        c.vendedores = Array.isArray(c.vendedores) ? c.vendedores : [];
+        c.metodos_pago = Array.isArray(c.metodos_pago) ? c.metodos_pago : [];
     }
 
     async function cargarDBDesdeSupabase() {
@@ -932,6 +1239,7 @@
         (data || []).forEach(fila => {
             if (fila && fila.id && fila.datos) {
                 db[fila.id] = fila.datos;
+                asegurarEstructuraAjustes(db[fila.id]);
             }
         });
         const keys = Object.keys(db);
@@ -973,10 +1281,12 @@
     }
 
     function getTienda() {
-        return tiendaActualKey ? db[tiendaActualKey] : null;
+        const t = tiendaActualKey ? db[tiendaActualKey] : null;
+        if (t) asegurarEstructuraAjustes(t);
+        return t;
     }
 
-    // --- CONTEO DE VISITAS (SIN SATURAR ESCRITURAS) ---
+    // --- CONTEO DE VISITAS ---
     function obtenerFechaHoyClave() {
         const d = new Date();
         const yyyy = d.getFullYear();
@@ -1112,7 +1422,9 @@
         const activas = Object.keys(cfg.monedas || {}).filter(m => cfg.monedas[m].activa);
         if (activas.length > 0) {
             selMon.classList.remove("hidden");
-            if (!activas.includes(monedaVista)) monedaVista = activas[0];
+            if (!activas.includes(monedaVista)) {
+                monedaVista = activas.includes(cfg.moneda_principal) ? cfg.moneda_principal : activas[0];
+            }
             selMon.innerHTML = activas.map(m => `<option value="${m}" ${m === monedaVista ? 'selected' : ''}>${m}</option>`).join("");
         } else {
             selMon.classList.add("hidden");
@@ -1202,6 +1514,7 @@
         monedaVista = document.getElementById("select-moneda").value;
         renderizarProductos();
         actualizarCarritoUI();
+        renderizarSugerenciasCheckout();
         actualizarTotalesCheckout();
     }
 
@@ -1214,7 +1527,7 @@
         if (agotado) {
             btnHtml = `<div class="btn-agotado-disabled">🚫 Agotado</div>`;
         } else if (cant === 0) {
-            btnHtml = `<button class="btn-neu" style="width:100%; color:var(--blue-primary);" onclick="modificarCarrito('${safeName}', 1)">🛍️ Agregar</button>`;
+            btnHtml = `<button class="btn-neu" style="width:100%;" onclick="modificarCarrito('${safeName}', 1)">🛍️ Agregar</button>`;
         } else {
             btnHtml = `<div class="qty-controls">
                 <button class="btn-neu" onclick="modificarCarrito('${safeName}', -1)">➖</button>
@@ -1328,6 +1641,7 @@
 
     function vaciarCarrito() {
         carrito = {};
+        sugerenciasSeleccionadas = {};
         renderizarProductos();
         actualizarCarritoUI();
     }
@@ -1340,7 +1654,24 @@
             const p = tienda.productos.find(item => item.nombre === nombre);
             if (p && !p.agotado) total += p.precio_usd * cant;
         }
+        const itemsSug = tienda.config?.sugerencias_config?.items || [];
+        for (const [idxStr, sel] of Object.entries(sugerenciasSeleccionadas)) {
+            const item = itemsSug[parseInt(idxStr, 10)];
+            if (sel && item) total += (parseFloat(item.costo) || 0);
+        }
         return total;
+    }
+
+    function calcularDescuentoCuponUSD() {
+        const tienda = getTienda();
+        const codigoIngresado = (document.getElementById("cli-cupon")?.value || "").trim().toUpperCase();
+        if (!tienda || !codigoIngresado) return 0;
+        const cupon = (tienda.config.cupones || []).find(
+            c => c.estado === "activo" && (c.codigo || "").trim().toUpperCase() === codigoIngresado
+        );
+        if (!cupon) return 0;
+        const subtotal = calcularTotalProductosUSD();
+        return Math.min(subtotal, parseFloat(cupon.descuento) || 0);
     }
 
     function actualizarCarritoUI() {
@@ -1356,20 +1687,77 @@
         document.getElementById("cart-total-txt").textContent = formatearPrecio(calcularTotalProductosUSD());
     }
 
+    function renderizarSugerenciasCheckout() {
+        const cfg = getTienda().config;
+        const sugCfg = cfg.sugerencias_config || {};
+        const box = document.getElementById("chk-bloque-sugerencias");
+        const lista = document.getElementById("chk-lista-sugerencias");
+        const items = sugCfg.items || [];
+
+        if (!sugCfg.activo || items.length === 0) {
+            box.classList.add("hidden");
+            lista.innerHTML = "";
+            return;
+        }
+
+        box.classList.remove("hidden");
+        lista.innerHTML = items.map((it, idx) => {
+            const checked = !!sugerenciasSeleccionadas[idx];
+            const costoTxt = (it.tiene_costo && (parseFloat(it.costo) || 0) > 0)
+                ? ` (+${formatearPrecio(parseFloat(it.costo) || 0)})`
+                : " (Gratis)";
+            return `
+                <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; font-size:0.84rem;">
+                    <span><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSugerenciaCheckout(${idx}, this.checked)"> ${it.titulo}</span>
+                    <strong>${costoTxt}</strong>
+                </label>
+            `;
+        }).join("");
+    }
+
+    function toggleSugerenciaCheckout(idx, checked) {
+        sugerenciasSeleccionadas[idx] = checked;
+        actualizarCarritoUI();
+        actualizarTotalesCheckout();
+    }
+
     function abrirCheckout() {
         document.getElementById("contenido-catalogo").classList.add("hidden");
         document.getElementById("search-grid").classList.add("hidden");
         document.getElementById("floating-cart").classList.add("hidden");
         document.getElementById("panel-checkout").classList.remove("hidden");
 
-        const munis = getTienda().config.municipios_envio || {};
+        const cfg = getTienda().config;
+        const delCfg = cfg.entrega_config || {};
+        const selMod = document.getElementById("chk-modalidad");
+        const opcionesMod = [];
+        if (delCfg.domicilio_activo !== false) opcionesMod.push(`<option value="domicilio">🛵 Entrega a domicilio</option>`);
+        if (delCfg.recogida_activa) opcionesMod.push(`<option value="recogida">🏪 Recogida en local</option>`);
+        if (opcionesMod.length === 0) opcionesMod.push(`<option value="domicilio">🛵 Entrega a domicilio</option>`);
+        selMod.innerHTML = opcionesMod.join("");
+
+        const munis = cfg.municipios_envio || {};
         const sel = document.getElementById("chk-municipio");
         sel.innerHTML = `<option value=""></option>` +
             Object.entries(munis).map(([nombre, costo]) => `<option value="${costo}" data-nombre="${nombre.replace(/"/g, "&quot;")}">${nombre} (+${formatearPrecio(costo)})</option>`).join("");
         sel.value = "";
 
+        document.getElementById("chk-recogida-instrucciones").textContent = delCfg.instrucciones_recogida || "Coordina el punto de recogida con la tienda.";
+        document.getElementById("chk-aviso-entrega").textContent = `Tiempo estimado de entrega: ${delCfg.tiempo_estimado || "entre 12 y 24 horas en tu domicilio"}. Recibes el pedido y luego Pagas.`;
+
+        renderizarSugerenciasCheckout();
+        cambiarModalidadCheckout();
         actualizarTotalesCheckout();
         validarCheckout();
+    }
+
+    function cambiarModalidadCheckout() {
+        const mod = document.getElementById("chk-modalidad").value;
+        const esRecogida = mod === "recogida";
+        document.getElementById("chk-bloque-domicilio").classList.toggle("hidden", esRecogida);
+        document.getElementById("chk-campos-direccion").classList.toggle("hidden", esRecogida);
+        document.getElementById("chk-bloque-recogida").classList.toggle("hidden", !esRecogida);
+        actualizarTotalesCheckout();
     }
 
     function cerrarCheckout() {
@@ -1382,18 +1770,22 @@
 
     function actualizarTotalesCheckout() {
         const subUsd = calcularTotalProductosUSD();
+        const descUsd = calcularDescuentoCuponUSD();
+        const mod = document.getElementById("chk-modalidad").value;
         const sel = document.getElementById("chk-municipio");
-        const tieneMuni = sel.value !== "";
+        const tieneMuni = mod !== "recogida" && sel.value !== "";
         const envioUsd = tieneMuni ? (parseFloat(sel.value) || 0) : 0;
-        const totalUsd = subUsd + envioUsd;
+        const totalUsd = Math.max(0, subUsd - descUsd) + envioUsd;
 
-        document.getElementById("chk-subtotal").textContent = `Subtotal productos: ${formatearPrecio(subUsd)}`;
+        document.getElementById("chk-subtotal").textContent = `Subtotal productos: ${formatearPrecio(subUsd)}${descUsd > 0 ? ` (Desc. cupón: -${formatearPrecio(descUsd)})` : ""}`;
         document.getElementById("chk-envio").textContent = `Costo de envío: ${tieneMuni ? formatearPrecio(envioUsd) : formatearPrecio(0)}`;
         document.getElementById("chk-total").textContent = `Total a pagar: ${formatearPrecio(totalUsd)}`;
         validarCheckout();
     }
 
     function validarCheckout() {
+        const mod = document.getElementById("chk-modalidad").value;
+        const esRecogida = mod === "recogida";
         const sel = document.getElementById("chk-municipio");
         const muniVal = sel.value;
         const nombre = document.getElementById("cli-nombre").value.trim();
@@ -1402,21 +1794,35 @@
         const entre = document.getElementById("cli-entre").value.trim();
         const num = document.getElementById("cli-numero").value.trim();
         const reparto = document.getElementById("cli-reparto").value.trim();
+        const cupon = document.getElementById("cli-cupon").value.trim();
         const nota = document.getElementById("cli-nota").value.trim();
         const cont = document.getElementById("contenedor-btn-wa");
 
-        if (muniVal !== "" && nombre.length >= 2 && tel.replace(/\D/g, '').length >= 6 && calle && entre && num) {
-            const tienda = getTienda();
-            const envioUsd = parseFloat(muniVal) || 0;
-            const muniNombre = sel.options[sel.selectedIndex].getAttribute("data-nombre") || "";
-            const totalUsd = calcularTotalProductosUSD() + envioUsd;
+        const valido = nombre.length >= 2 && tel.replace(/\D/g, '').length >= 6 &&
+            (esRecogida || (muniVal !== "" && calle && entre && num));
 
-            let direccion = `${calle}, entre ${entre}, No. ${num}`;
-            if (reparto) direccion += ` (Ref: ${reparto})`;
+        if (valido) {
+            const tienda = getTienda();
+            const envioUsd = esRecogida ? 0 : (parseFloat(muniVal) || 0);
+            const muniNombre = esRecogida ? "Recogida en local" : (sel.options[sel.selectedIndex].getAttribute("data-nombre") || "");
+            const descUsd = calcularDescuentoCuponUSD();
+            const totalUsd = Math.max(0, calcularTotalProductosUSD() - descUsd) + envioUsd;
+
+            let direccion = esRecogida
+                ? (tienda.config.entrega_config?.instrucciones_recogida || "Recogida en local")
+                : `${calle}, entre ${entre}, No. ${num}${reparto ? ` (Ref: ${reparto})` : ""}`;
 
             const lineasProd = Object.entries(carrito).map(([pNom, cant]) => {
                 const pObj = tienda.productos.find(x => x.nombre === pNom);
                 return `• ${cant}x ${pNom} (${formatearPrecio(pObj.precio_usd * cant)})`;
+            });
+
+            const itemsSug = tienda.config?.sugerencias_config?.items || [];
+            Object.entries(sugerenciasSeleccionadas).forEach(([idxStr, selSug]) => {
+                const item = itemsSug[parseInt(idxStr, 10)];
+                if (selSug && item) {
+                    lineasProd.push(`• Sugerencia: ${item.titulo} (${formatearPrecio(parseFloat(item.costo) || 0)})`);
+                }
             });
 
             let msg = [
@@ -1424,9 +1830,11 @@
                 ``, `*👤 DATOS DEL CLIENTE:*`,
                 `• *Nombre:* ${nombre}`,
                 `• *Teléfono:* ${tel}`,
+                `• *Modalidad:* ${esRecogida ? "Recogida en local" : "Entrega a domicilio"}`,
                 `• *Dirección:* ${direccion}`,
                 `• *Municipio / Zona:* ${muniNombre}`
             ];
+            if (cupon) msg.push(`• *Cupón:* ${cupon}`);
             if (nota) msg.push(`• *Nota:* ${nota}`);
             msg.push(``, `*📦 PRODUCTOS:*`, ...lineasProd, `• *Envío:* ${formatearPrecio(envioUsd)}`, ``, `💰 *TOTAL A PAGAR:* ${formatearPrecio(totalUsd)}`);
 
@@ -1434,7 +1842,7 @@
             const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg.join("\n"))}`;
             cont.innerHTML = `<a href="${url}" target="_blank" class="btn-blue" style="width:100%;">📲 Enviar Pedido por WhatsApp (${formatearPrecio(totalUsd)})</a>`;
         } else {
-            cont.innerHTML = `<div class="neu-inset" style="text-align:center; padding:12px; color:var(--text-muted); font-weight:700;">🔒 Selecciona tu municipio, nombre, teléfono y dirección para enviar el pedido</div>`;
+            cont.innerHTML = `<div class="neu-inset" style="text-align:center; padding:12px; color:var(--text-muted); font-weight:700;">🔒 Completa los datos requeridos para enviar el pedido</div>`;
         }
     }
 
@@ -1477,7 +1885,7 @@
         `).join("");
     }
 
-    // --- ADMINISTRACIÓN (SOLO ACCESIBLE MEDIANTE ?admin=true) ---
+    // --- ADMINISTRACIÓN ---
     async function abrirAdmin() {
         if (visitasPendientesGuardar && tiendaActualKey && db[tiendaActualKey]) {
             const ok = await guardarTiendaEnSupabase(tiendaActualKey);
@@ -1562,7 +1970,16 @@
                 banner: "",
                 categorias: [],
                 municipios_envio: {},
-                monedas: { USD: { activa: true, tasa: 1 } }
+                moneda_principal: "USD",
+                monedas: { USD: { activa: true, tasa: 1 } },
+                flujo_efectivo: { efectivo: "Efectivo - USD", zelle: "Zelle - USD", bizum: "Bizum - EUR" },
+                entrega_config: { domicilio_activo: true, recogida_activa: false, tiempo_estimado: "entre 12 y 24 horas en tu domicilio", instrucciones_recogida: "" },
+                sugerencias_config: { activo: false, items: [] },
+                promo_credito: { activo: false, descripcion: "", niveles: [] },
+                enlaces: [],
+                cupones: [],
+                vendedores: [],
+                metodos_pago: []
             },
             productos: [],
             resenas: [],
@@ -1595,14 +2012,36 @@
     }
 
     function switchAdminTab(tab, btn) {
-        ["config", "envios", "categorias", "productos", "visitas"].forEach(t => {
+        ["resumen", "config", "monedas", "categorias", "productos", "enlaces", "cupones", "vendedores", "envios", "sugerencias", "promo", "metodos", "visitas"].forEach(t => {
             document.getElementById(`adm-tab-${t}`).classList.toggle("hidden", t !== tab);
         });
         btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        if (tab === "visitas") {
-            renderizarPanelVisitas();
+        if (tab === "resumen") renderizarResumen();
+        if (tab === "visitas") renderizarPanelVisitas();
+    }
+
+    function renderizarResumen() {
+        const t = getTienda();
+        if (!t) return;
+        const c = t.config;
+        const munis = Object.entries(c.municipios_envio || {});
+        document.getElementById("res-estado").textContent = c.estado || "ABIERTO";
+        document.getElementById("res-productos").textContent = (t.productos || []).length;
+        document.getElementById("res-categorias").textContent = (c.categorias || []).length;
+        document.getElementById("res-zonas").textContent = munis.length;
+
+        const zonasEl = document.getElementById("res-lista-zonas");
+        if (munis.length === 0) {
+            zonasEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">No hay zonas de entrega registradas.</p>`;
+            return;
         }
+        zonasEl.innerHTML = munis.map(([m, p]) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--shadow-dark);">
+                <div><strong>${m}</strong> <span style="color:var(--text-muted); font-size:0.84rem;">• $${Number(p || 0).toFixed(2)} USD</span></div>
+                <span class="status-badge status-activo">Activa</span>
+            </div>
+        `).join("");
     }
 
     function cargarDatosAdmin() {
@@ -1617,18 +2056,33 @@
         document.getElementById("cfg-wa").value = c.whatsapp || "";
         document.getElementById("cfg-ubicacion").value = c.ubicacion || "";
 
+        document.getElementById("flujo-efectivo").value = c.flujo_efectivo?.efectivo || "Efectivo - USD";
+        document.getElementById("flujo-zelle").value = c.flujo_efectivo?.zelle || "Zelle - USD";
+        document.getElementById("flujo-bizum").value = c.flujo_efectivo?.bizum || "Bizum - EUR";
+
+        document.getElementById("cfg-moneda-principal").value = c.moneda_principal || "USD";
         document.getElementById("cfg-usd").checked = !!c.monedas?.USD?.activa;
         document.getElementById("cfg-cup").checked = !!c.monedas?.CUP?.activa;
         if (c.monedas?.CUP?.tasa) document.getElementById("cfg-tasa-cup").value = c.monedas.CUP.tasa;
         document.getElementById("cfg-eur").checked = !!c.monedas?.EURO?.activa;
         if (c.monedas?.EURO?.tasa) document.getElementById("cfg-tasa-eur").value = c.monedas.EURO.tasa;
 
+        document.getElementById("del-domicilio-activo").checked = c.entrega_config?.domicilio_activo !== false;
+        document.getElementById("del-tiempo").value = c.entrega_config?.tiempo_estimado || "";
+        document.getElementById("del-recogida-activo").checked = !!c.entrega_config?.recogida_activa;
+        document.getElementById("del-recogida-instrucciones").value = c.entrega_config?.instrucciones_recogida || "";
+
+        document.getElementById("sug-activo").checked = !!c.sugerencias_config?.activo;
+        document.getElementById("promo-activo").checked = !!c.promo_credito?.activo;
+        document.getElementById("promo-desc").value = c.promo_credito?.descripcion || "";
+
         cancelarEliminacionTienda();
+        renderizarResumen();
         renderizarListasAdmin();
+        renderizarSeccionesExtra();
         renderizarPanelVisitas();
     }
 
-    // --- COMPRESIÓN AUTOMÁTICA DE IMÁGENES PARA EVITAR STATEMENT TIMEOUT ---
     function comprimirDataUrl(dataUrl, maxAncho, calidad) {
         return new Promise(resolve => {
             const img = new Image();
@@ -1672,11 +2126,11 @@
         c.horario = document.getElementById("cfg-horario").value.trim();
         c.whatsapp = document.getElementById("cfg-wa").value.trim();
         c.ubicacion = document.getElementById("cfg-ubicacion").value.trim();
-
-        c.monedas = {};
-        if (document.getElementById("cfg-usd").checked) c.monedas.USD = { activa: true, tasa: 1.0 };
-        if (document.getElementById("cfg-cup").checked) c.monedas.CUP = { activa: true, tasa: parseFloat(document.getElementById("cfg-tasa-cup").value) || 320 };
-        if (document.getElementById("cfg-eur").checked) c.monedas.EURO = { activa: true, tasa: parseFloat(document.getElementById("cfg-tasa-eur").value) || 0.92 };
+        c.flujo_efectivo = {
+            efectivo: document.getElementById("flujo-efectivo").value,
+            zelle: document.getElementById("flujo-zelle").value,
+            bizum: document.getElementById("flujo-bizum").value
+        };
 
         if (tempImages.logo) { c.logo = tempImages.logo; tempImages.logo = null; }
         if (tempImages.banner) { c.banner = tempImages.banner; tempImages.banner = null; }
@@ -1687,6 +2141,258 @@
             mostrarNotificacion("✅ ¡Configuración guardada en la nube!");
             cargarDatosAdmin();
         }
+    }
+
+    async function guardarMonedas() {
+        const c = getTienda().config;
+        c.moneda_principal = document.getElementById("cfg-moneda-principal").value;
+        c.monedas = {};
+        if (document.getElementById("cfg-usd").checked) c.monedas.USD = { activa: true, tasa: 1.0 };
+        if (document.getElementById("cfg-cup").checked) c.monedas.CUP = { activa: true, tasa: parseFloat(document.getElementById("cfg-tasa-cup").value) || 320 };
+        if (document.getElementById("cfg-eur").checked) c.monedas.EURO = { activa: true, tasa: parseFloat(document.getElementById("cfg-tasa-eur").value) || 0.92 };
+        if (Object.keys(c.monedas).length === 0) c.monedas.USD = { activa: true, tasa: 1.0 };
+
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            mostrarNotificacion("✅ ¡Monedas y tasas guardadas!");
+        }
+    }
+
+    async function guardarEntregaYRecogida() {
+        const c = getTienda().config;
+        c.entrega_config = {
+            domicilio_activo: document.getElementById("del-domicilio-activo").checked,
+            tiempo_estimado: document.getElementById("del-tiempo").value.trim() || "entre 12 y 24 horas en tu domicilio",
+            recogida_activa: document.getElementById("del-recogida-activo").checked,
+            instrucciones_recogida: document.getElementById("del-recogida-instrucciones").value.trim()
+        };
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            mostrarNotificacion("✅ ¡Ajustes de entrega y recogida guardados!");
+        }
+    }
+
+    async function agregarSugerencia() {
+        const c = getTienda().config;
+        c.sugerencias_config = c.sugerencias_config || { activo: false, items: [] };
+        c.sugerencias_config.activo = document.getElementById("sug-activo").checked;
+
+        const titulo = document.getElementById("sug-titulo").value.trim();
+        const tieneCosto = document.getElementById("sug-tiene-costo").checked;
+        const costo = tieneCosto ? (parseFloat(document.getElementById("sug-costo").value) || 0) : 0;
+
+        if (titulo) {
+            c.sugerencias_config.items.push({ titulo, costo, tiene_costo: tieneCosto });
+            document.getElementById("sug-titulo").value = "";
+            document.getElementById("sug-costo").value = "";
+            document.getElementById("sug-tiene-costo").checked = false;
+        }
+
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            mostrarNotificacion("✅ ¡Sugerencias guardadas!");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function eliminarSugerencia(idx) {
+        const items = getTienda().config.sugerencias_config?.items || [];
+        items.splice(idx, 1);
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function agregarNivelPromo() {
+        const c = getTienda().config;
+        c.promo_credito = c.promo_credito || { activo: false, descripcion: "", niveles: [] };
+        c.promo_credito.activo = document.getElementById("promo-activo").checked;
+        c.promo_credito.descripcion = document.getElementById("promo-desc").value.trim();
+
+        const nom = document.getElementById("promo-nivel-nombre").value.trim();
+        const monto = parseFloat(document.getElementById("promo-nivel-monto").value);
+        if (nom && !isNaN(monto) && monto >= 0) {
+            c.promo_credito.niveles.push({ nombre: nom, monto });
+            document.getElementById("promo-nivel-nombre").value = "";
+            document.getElementById("promo-nivel-monto").value = "";
+        }
+
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            mostrarNotificacion("✅ ¡Crédito promocional guardado!");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function eliminarNivelPromo(idx) {
+        const niveles = getTienda().config.promo_credito?.niveles || [];
+        niveles.splice(idx, 1);
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            renderizarSeccionesExtra();
+        }
+    }
+
+    function setFiltroExtra(seccion, filtro, btn) {
+        filtrosExtra[seccion] = filtro;
+        btn.parentElement.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderizarSeccionesExtra();
+    }
+
+    async function agregarEnlace() {
+        const titulo = document.getElementById("enl-titulo").value.trim();
+        const url = document.getElementById("enl-url").value.trim();
+        if (!titulo || !url) {
+            mostrarNotificacion("⚠️ Completa título y URL del enlace.");
+            return;
+        }
+        getTienda().config.enlaces.push({ titulo, url, estado: "activo" });
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            document.getElementById("enl-titulo").value = "";
+            document.getElementById("enl-url").value = "";
+            mostrarNotificacion("✅ Enlace creado.");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function agregarCupon() {
+        const codigo = document.getElementById("cup-codigo").value.trim().toUpperCase();
+        const descuento = parseFloat(document.getElementById("cup-descuento").value) || 0;
+        if (!codigo || descuento <= 0) {
+            mostrarNotificacion("⚠️ Ingresa código y monto de descuento.");
+            return;
+        }
+        getTienda().config.cupones.push({ codigo, descuento, estado: "activo" });
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            document.getElementById("cup-codigo").value = "";
+            document.getElementById("cup-descuento").value = "";
+            mostrarNotificacion("✅ Cupón creado.");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function agregarVendedor() {
+        const nombre = document.getElementById("vend-nombre").value.trim();
+        const contacto = document.getElementById("vend-contacto").value.trim();
+        if (!nombre) {
+            mostrarNotificacion("⚠️ Ingresa el nombre del vendedor.");
+            return;
+        }
+        getTienda().config.vendedores.push({ nombre, contacto, estado: "activo" });
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            document.getElementById("vend-nombre").value = "";
+            document.getElementById("vend-contacto").value = "";
+            mostrarNotificacion("✅ Vendedor creado.");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function agregarMetodo() {
+        const nombre = document.getElementById("met-nombre").value.trim();
+        const detalle = document.getElementById("met-detalle").value.trim();
+        if (!nombre) {
+            mostrarNotificacion("⚠️ Ingresa el nombre del método.");
+            return;
+        }
+        getTienda().config.metodos_pago.push({ nombre, detalle, estado: "activo" });
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            document.getElementById("met-nombre").value = "";
+            document.getElementById("met-detalle").value = "";
+            mostrarNotificacion("✅ Método creado.");
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function alternarEstadoExtra(prop, idx) {
+        const arr = getTienda().config[prop] || [];
+        if (!arr[idx]) return;
+        arr[idx].estado = arr[idx].estado === "activo" ? "inactivo" : "activo";
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            renderizarSeccionesExtra();
+        }
+    }
+
+    async function eliminarItemExtra(prop, idx) {
+        const arr = getTienda().config[prop] || [];
+        arr.splice(idx, 1);
+        if (await guardarTiendaEnSupabase(tiendaActualKey)) {
+            visitasPendientesGuardar = false;
+            renderizarSeccionesExtra();
+        }
+    }
+
+    function renderizarListaFiltrada(arr, buscarId, filtroKey, contenedorId, prop, fmtTexto) {
+        const q = (document.getElementById(buscarId)?.value || "").trim().toLowerCase();
+        const filtro = filtrosExtra[filtroKey] || "todos";
+        const el = document.getElementById(contenedorId);
+        const filtrados = arr
+            .map((item, idx) => ({ item, idx }))
+            .filter(({ item }) => {
+                const pasaEstado = filtro === "todos" || (item.estado || "activo") === filtro;
+                const texto = JSON.stringify(item).toLowerCase();
+                const pasaBusq = !q || texto.includes(q);
+                return pasaEstado && pasaBusq;
+            });
+
+        if (filtrados.length === 0) {
+            el.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Sin resultados.</p>`;
+            return;
+        }
+
+        el.innerHTML = filtrados.map(({ item, idx }) => {
+            const activo = (item.estado || "activo") === "activo";
+            return `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark); gap:8px;">
+                    <div>
+                        <span>${fmtTexto(item)}</span>
+                        <span class="status-badge ${activo ? 'status-activo' : 'status-inactivo'}" style="margin-left:8px;">${activo ? 'Activo' : 'Inactivo'}</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="btn-neu btn-order" onclick="alternarEstadoExtra('${prop}', ${idx})">${activo ? 'Desactivar' : 'Activar'}</button>
+                        <button class="btn-danger" onclick="eliminarItemExtra('${prop}', ${idx})">🗑️</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderizarSeccionesExtra() {
+        const c = getTienda().config;
+        renderizarListaFiltrada(c.enlaces || [], "enl-buscar", "enlaces", "lista-enlaces", "enlaces",
+            it => `<strong>${it.titulo}</strong> • <span style="color:var(--text-muted);">${it.url}</span>`);
+        renderizarListaFiltrada(c.cupones || [], "cup-buscar", "cupones", "lista-cupones", "cupones",
+            it => `<strong>${it.codigo}</strong> • -$${Number(it.descuento || 0).toFixed(2)} USD`);
+        renderizarListaFiltrada(c.vendedores || [], "vend-buscar", "vendedores", "lista-vendedores", "vendedores",
+            it => `<strong>${it.nombre}</strong>${it.contacto ? ` • ${it.contacto}` : ""}`);
+        renderizarListaFiltrada(c.metodos_pago || [], "met-buscar", "metodos", "lista-metodos", "metodos_pago",
+            it => `<strong>${it.nombre}</strong>${it.detalle ? ` • ${it.detalle}` : ""}`);
+
+        const sugItems = c.sugerencias_config?.items || [];
+        document.getElementById("lista-sugerencias").innerHTML = sugItems.length === 0
+            ? `<p style="color:var(--text-muted); font-size:0.86rem;">No hay sugerencias registradas.</p>`
+            : sugItems.map((it, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
+                    <span>• <strong>${it.titulo}</strong> ${it.tiene_costo ? `($${Number(it.costo || 0).toFixed(2)} USD)` : `(Sin costo adicional)`}</span>
+                    <button class="btn-danger" onclick="eliminarSugerencia(${i})">🗑️</button>
+                </div>
+            `).join("");
+
+        const niveles = c.promo_credito?.niveles || [];
+        document.getElementById("lista-niveles-promo").innerHTML = niveles.length === 0
+            ? `<p style="color:var(--text-muted); font-size:0.86rem;">No hay niveles registrados.</p>`
+            : niveles.map((nv, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
+                    <span>• <strong>${nv.nombre}</strong> ($${Number(nv.monto || 0).toFixed(2)} USD)</span>
+                    <button class="btn-danger" onclick="eliminarNivelPromo(${i})">🗑️</button>
+                </div>
+            `).join("");
     }
 
     async function agregarMunicipio() {
@@ -1703,6 +2409,7 @@
             document.getElementById("muni-precio").value = "";
             mostrarNotificacion("✅ Municipio agregado.");
             renderizarListasAdmin();
+            renderizarResumen();
         }
     }
 
@@ -1738,6 +2445,7 @@
             editandoMunicipioNombre = null;
             mostrarNotificacion("✅ Municipio actualizado.");
             renderizarListasAdmin();
+            renderizarResumen();
         }
     }
 
@@ -1747,6 +2455,7 @@
         if (await guardarTiendaEnSupabase(tiendaActualKey)) {
             visitasPendientesGuardar = false;
             renderizarListasAdmin();
+            renderizarResumen();
         }
     }
 
@@ -1760,6 +2469,7 @@
                 document.getElementById("cat-nombre").value = "";
                 mostrarNotificacion("✅ Categoría agregada.");
                 renderizarListasAdmin();
+                renderizarResumen();
             }
         }
     }
@@ -1783,6 +2493,7 @@
         if (await guardarTiendaEnSupabase(tiendaActualKey)) {
             visitasPendientesGuardar = false;
             renderizarListasAdmin();
+            renderizarResumen();
         }
     }
 
@@ -1816,6 +2527,7 @@
             document.getElementById("prod-foto").value = "";
             mostrarNotificacion("✅ ¡Producto publicado en la nube!");
             renderizarListasAdmin();
+            renderizarResumen();
         } else {
             getTienda().productos.shift();
         }
@@ -1918,6 +2630,7 @@
             if (editandoProductoIdx === idx) editandoProductoIdx = null;
             visitasPendientesGuardar = false;
             renderizarListasAdmin();
+            renderizarResumen();
         } else {
             prods.splice(idx, 0, eliminado);
         }
@@ -1996,17 +2709,25 @@
             `;
         }).join("");
 
+        const qCat = (document.getElementById("cat-buscar")?.value || "").trim().toLowerCase();
         const cats = t.config.categorias || [];
-        document.getElementById("lista-categorias").innerHTML = cats.map((c, i) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
-                <span>• <strong>${c}</strong></span>
-                <div class="order-actions">
-                    <button class="btn-neu btn-order" onclick="moverCategoria(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
-                    <button class="btn-neu btn-order" onclick="moverCategoria(${i}, 1)" ${i === cats.length - 1 ? 'disabled' : ''}>↓</button>
-                    <button class="btn-danger" onclick="eliminarCategoria('${c.replace(/'/g, "\\'")}')">🗑️</button>
-                </div>
-            </div>
-        `).join("");
+        const prodsTodos = t.productos || [];
+        document.getElementById("lista-categorias").innerHTML = cats
+            .map((c, i) => ({ c, i }))
+            .filter(({ c }) => !qCat || c.toLowerCase().includes(qCat))
+            .map(({ c, i }) => {
+                const countProd = prodsTodos.filter(p => p.cat === c).length;
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--shadow-dark);">
+                        <span>• <strong>${c}</strong> <span style="color:var(--text-muted); font-size:0.82rem;">(${countProd})</span></span>
+                        <div class="order-actions">
+                            <button class="btn-neu btn-order" onclick="moverCategoria(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+                            <button class="btn-neu btn-order" onclick="moverCategoria(${i}, 1)" ${i === cats.length - 1 ? 'disabled' : ''}>↓</button>
+                            <button class="btn-danger" onclick="eliminarCategoria('${c.replace(/'/g, "\\'")}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
 
         const prodCatSel = document.getElementById("prod-cat");
         if (cats.length === 0) {
@@ -2015,7 +2736,12 @@
             prodCatSel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
         }
 
-        const prods = t.productos || [];
+        const qProd = (document.getElementById("prod-buscar")?.value || "").trim().toLowerCase();
+        const prods = (t.productos || []).filter(p =>
+            !qProd ||
+            (p.nombre || "").toLowerCase().includes(qProd) ||
+            (p.cat || "").toLowerCase().includes(qProd)
+        );
         const listaProdsEl = document.getElementById("lista-productos-admin");
         if (prods.length === 0) {
             listaProdsEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Aún no hay productos publicados.</p>`;
@@ -2027,13 +2753,16 @@
 
         categoriasOrdenadas.forEach(cat => {
             const indices = [];
-            prods.forEach((p, idx) => {
-                if (p.cat === cat) indices.push(idx);
+            (t.productos || []).forEach((p, idx) => {
+                const coincide = !qProd ||
+                    (p.nombre || "").toLowerCase().includes(qProd) ||
+                    (p.cat || "").toLowerCase().includes(qProd);
+                if (p.cat === cat && coincide) indices.push(idx);
             });
             if (indices.length === 0) return;
 
             const filas = indices.map((idx, pos) =>
-                renderizarFilaProductoAdmin(prods[idx], idx, cats, pos === 0, pos === indices.length - 1)
+                renderizarFilaProductoAdmin(t.productos[idx], idx, cats, pos === 0, pos === indices.length - 1)
             ).join("");
 
             gruposHtml.push(`
@@ -2045,12 +2774,15 @@
         });
 
         const indicesSinCat = [];
-        prods.forEach((p, idx) => {
-            if (!p.cat || !categoriasOrdenadas.includes(p.cat)) indicesSinCat.push(idx);
+        (t.productos || []).forEach((p, idx) => {
+            const coincide = !qProd ||
+                (p.nombre || "").toLowerCase().includes(qProd) ||
+                (p.cat || "").toLowerCase().includes(qProd);
+            if ((!p.cat || !categoriasOrdenadas.includes(p.cat)) && coincide) indicesSinCat.push(idx);
         });
         if (indicesSinCat.length > 0) {
             const filasSinCat = indicesSinCat.map((idx, pos) =>
-                renderizarFilaProductoAdmin(prods[idx], idx, cats, pos === 0, pos === indicesSinCat.length - 1)
+                renderizarFilaProductoAdmin(t.productos[idx], idx, cats, pos === 0, pos === indicesSinCat.length - 1)
             ).join("");
             gruposHtml.push(`
                 <div class="admin-cat-group">
