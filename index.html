@@ -30,6 +30,7 @@
             color: var(--text-dark);
             min-height: 100vh;
             padding: 1.2rem 1rem 6.5rem 1rem;
+            overflow-x: clip;
         }
 
         .container {
@@ -278,8 +279,116 @@
             overflow: hidden;
             margin-bottom: 20px;
         }
-        .img-banner { width: 100%; height: 220px; object-fit: cover; display: block; background: #dbe3ee; }
         .hero-info { padding: 20px 24px; }
+
+        /* --- SORA DENTRO DEL RECUADRO DE LA IMAGEN BANNER --- */
+        .sora-banner-box {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #51184b;
+        }
+        .sora-bands {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .sora-band {
+            position: absolute;
+            left: -80%;
+            width: 260%;
+            top: 32%;
+            text-align: center;
+            white-space: nowrap;
+            line-height: 0.94;
+            will-change: transform;
+        }
+        .sora-band-serif {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.35rem, 3.6vw, 2.7rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #ff9ee2;
+        }
+        .sora-band-condensed {
+            margin-top: 0.25em;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-stretch: condensed;
+            font-size: clamp(1.05rem, 2.6vw, 1.95rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff6dc;
+        }
+        .sora-poster-wrap {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 0px;
+            overflow: hidden;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            will-change: width, height, border-radius;
+            box-shadow: 0 12px 28px rgba(18, 4, 17, 0.45);
+        }
+        .sora-poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.12);
+            transform-origin: center center;
+            will-change: transform;
+        }
+        .sora-gesture-svg {
+            position: absolute;
+            inset: 5%;
+            width: 90%;
+            height: 90%;
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0;
+            will-change: opacity;
+        }
+        .sora-gesture-path {
+            fill: none;
+            stroke: #a5f4e8;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+            will-change: stroke-dashoffset;
+        }
+
+        @media (max-width: 600px) {
+            .sora-banner-box {
+                height: 240px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sora-band {
+                transform: none !important;
+            }
+            .sora-poster-wrap {
+                width: 54% !important;
+                height: 57% !important;
+                border-radius: 6px !important;
+            }
+            .sora-poster-img {
+                transform: none !important;
+            }
+            .sora-gesture-svg {
+                opacity: 1 !important;
+            }
+            .sora-gesture-path {
+                stroke-dashoffset: 0 !important;
+            }
+        }
 
         /* Pestañas pegajosas al hacer scroll */
         .tabs-container {
@@ -693,9 +802,37 @@
 
         <!-- Contenido Principal de la Tienda -->
         <div id="contenido-catalogo">
-            <!-- Hero Banner (Siempre visible) -->
+            <!-- Hero Banner con transición SORA dentro del recuadro de la imagen -->
             <div id="hero-banner" class="neu-box hero-card">
-                <img id="img-banner" src="" class="img-banner" alt="Banner">
+                <div class="sora-banner-box" id="sora-banner-box">
+                    <div class="sora-bands" aria-hidden="true">
+                        <div class="sora-band sora-band-serif" id="sora-band-top">BEYOND THE ORDINARY</div>
+                        <div class="sora-band sora-band-condensed" id="sora-band-bottom">MAKE ROOM FOR WONDER</div>
+                    </div>
+
+                    <div class="sora-poster-wrap" id="sora-poster-wrap">
+                        <img
+                            id="img-banner"
+                            class="sora-poster-img"
+                            data-sora-src="https://thepromptsfactory.com/prompt-media/9e2a77d94a77a56a/assets/animations/sora-poster.png"
+                            src="https://thepromptsfactory.com/prompt-media/9e2a77d94a77a56a/assets/animations/sora-poster.png"
+                            alt="Retrato de moda lila escultural con disco bermellón, escalones turquesa y fondo amarillo mantequilla"
+                        >
+                        <svg
+                            id="sora-gesture-svg"
+                            class="sora-gesture-svg"
+                            viewBox="0 0 400 500"
+                            aria-hidden="true"
+                        >
+                            <path
+                                id="sora-gesture-path"
+                                class="sora-gesture-path"
+                                pathLength="1"
+                                d="M 48 368 C 102 210, 152 108, 198 112 C 234 115, 168 336, 214 342 C 254 347, 296 154, 348 168"
+                            />
+                        </svg>
+                    </div>
+                </div>
                 <div class="hero-info">
                     <div id="hero-nombre" style="font-size: 1.4rem; font-weight: 800;"></div>
                     <div id="hero-desc" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px;"></div>
@@ -1403,11 +1540,16 @@
         pill.className = cfg.estado === "ABIERTO" ? "pill-open" : "pill-closed";
 
         const bannerEl = document.getElementById("img-banner");
+        const bannerBox = document.getElementById("sora-banner-box");
+        const defaultSoraSrc = bannerEl.getAttribute("data-sora-src") || "";
         if (cfg.banner) {
             bannerEl.src = cfg.banner;
-            bannerEl.classList.remove("hidden");
+            bannerBox.classList.remove("hidden");
+        } else if (defaultSoraSrc) {
+            bannerEl.src = defaultSoraSrc;
+            bannerBox.classList.remove("hidden");
         } else {
-            bannerEl.classList.add("hidden");
+            bannerBox.classList.add("hidden");
         }
 
         document.getElementById("hero-nombre").textContent = cfg.nombre;
@@ -1458,6 +1600,9 @@
         }
 
         actualizarCarritoUI();
+        if (window.soraBannerMotion && typeof window.soraBannerMotion.update === "function") {
+            window.soraBannerMotion.update();
+        }
     }
 
     function irAProductos() {
@@ -2817,6 +2962,136 @@
             mostrarNotificacion("🗑️ Tienda eliminada de la nube.");
         }
     }
+
+    // --- SORA DENTRO DEL RECUADRO DE LA IMAGEN BANNER ---
+    window.soraBannerMotion = (function initSoraBannerMotion() {
+        const box = document.getElementById("sora-banner-box");
+        const posterWrap = document.getElementById("sora-poster-wrap");
+        const posterImg = document.getElementById("img-banner");
+        const bandTop = document.getElementById("sora-band-top");
+        const bandBottom = document.getElementById("sora-band-bottom");
+        const gestureSvg = document.getElementById("sora-gesture-svg");
+        const gesturePath = document.getElementById("sora-gesture-path");
+
+        if (!box || !posterWrap || !posterImg || !bandTop || !bandBottom || !gestureSvg || !gesturePath) {
+            return { update: () => {}, destroy: () => {} };
+        }
+
+        const clamp01 = (v) => Math.max(0, Math.min(1, v));
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let rafId = null;
+        let boxWidth = box.clientWidth || 1;
+
+        function recomputeGeometry() {
+            boxWidth = box.clientWidth || window.innerWidth || 1;
+            const posterWidth = posterWrap.clientWidth || boxWidth;
+            const strokePx = Math.max(3.5, Math.min(14, posterWidth * 0.022));
+            gesturePath.setAttribute("stroke-width", strokePx.toFixed(2));
+            gesturePath.style.strokeDasharray = "1";
+        }
+
+        function applyStaticReducedMotion() {
+            posterWrap.style.width = "";
+            posterWrap.style.height = "";
+            posterWrap.style.borderRadius = "";
+            posterImg.style.transform = "";
+            bandTop.style.transform = "";
+            bandBottom.style.transform = "";
+            gestureSvg.style.opacity = "1";
+            gesturePath.style.strokeDasharray = "1";
+            gesturePath.style.strokeDashoffset = "0";
+        }
+
+        function renderFrame() {
+            rafId = null;
+            if (motionQuery.matches) {
+                applyStaticReducedMotion();
+                return;
+            }
+
+            const rect = box.getBoundingClientRect();
+            const vh = window.innerHeight || 1;
+            const travel = vh + rect.height;
+            const p = clamp01((vh - rect.top) / Math.max(1, travel));
+            const t = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+            const widthPct = 100 - 46 * t;
+            const heightPct = 100 - 43 * t;
+            const radiusPx = 6 * t;
+            const imgScale = 1.12 - 0.12 * t;
+
+            posterWrap.style.width = `${widthPct.toFixed(3)}%`;
+            posterWrap.style.height = `${heightPct.toFixed(3)}%`;
+            posterWrap.style.borderRadius = `${radiusPx.toFixed(2)}px`;
+            posterImg.style.transform = `scale(${imgScale.toFixed(4)})`;
+
+            const bandDeltaX = (p - 0.5) * boxWidth * 0.4;
+            bandTop.style.transform = `translateX(${bandDeltaX.toFixed(2)}px)`;
+            bandBottom.style.transform = `translateX(${(-bandDeltaX).toFixed(2)}px)`;
+
+            const gestureProgress = clamp01((p - 0.45) / 0.5);
+            const gestureOpacity = clamp01((p - 0.4) / 0.2);
+
+            gestureSvg.style.opacity = gestureOpacity.toFixed(3);
+            gesturePath.style.strokeDasharray = "1";
+            gesturePath.style.strokeDashoffset = (1 - gestureProgress).toFixed(4);
+        }
+
+        function scheduleUpdate() {
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(renderFrame);
+        }
+
+        const resizeObserver = new ResizeObserver(() => {
+            recomputeGeometry();
+            scheduleUpdate();
+        });
+        resizeObserver.observe(box);
+        resizeObserver.observe(posterWrap);
+
+        const onScroll = () => scheduleUpdate();
+        const onMotionChange = () => {
+            recomputeGeometry();
+            scheduleUpdate();
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        if (motionQuery.addEventListener) {
+            motionQuery.addEventListener("change", onMotionChange);
+        } else if (motionQuery.addListener) {
+            motionQuery.addListener(onMotionChange);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                recomputeGeometry();
+                scheduleUpdate();
+            });
+        }
+
+        recomputeGeometry();
+        scheduleUpdate();
+
+        return {
+            update: () => {
+                recomputeGeometry();
+                scheduleUpdate();
+            },
+            destroy: () => {
+                if (rafId !== null) {
+                    window.cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                window.removeEventListener("scroll", onScroll);
+                if (motionQuery.removeEventListener) {
+                    motionQuery.removeEventListener("change", onMotionChange);
+                } else if (motionQuery.removeListener) {
+                    motionQuery.removeListener(onMotionChange);
+                }
+                resizeObserver.disconnect();
+            }
+        };
+    })();
 
     // --- INICIO ---
     (async function iniciarApp() {
